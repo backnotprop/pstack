@@ -4,6 +4,7 @@ Each check against [`cursor/plugins/pstack`](https://github.com/cursor/plugins/t
 
 | Date | Upstream | Result |
 |---|---|---|
+| 2026-11-28 | 0.15.48 | No change in pstack. Upstream repo head `b7b93c3`, the same as yesterday. No new issues or PRs. #27 is answered and closed with no follow-up. #25 has had no reply for eight days since we asked for a smaller version. #18 is still a draft. The upstream PRs we watch are all still open. |
 | 2026-11-27 | 0.15.48 | No change in pstack. Upstream repo head `b7b93c3`. New issue #27 (airclear) asks which skill made the animated README header. Answered it (no skill: Claude Code wrote the SVG by hand with CSS keyframes) and closed it. #25 has had no reply for seven days since we asked for a smaller version. #18 is still a draft. The upstream PRs we watch are all still open. |
 | 2026-11-25 | 0.15.48 | No change in pstack. Upstream repo head `41e4009`. No new issues or PRs. #25 has had no reply for five days since we asked for a smaller version. #18 is still a draft (no activity since 2026-11-11). The upstream PRs we watch are all still open. |
 | 2026-11-24 | 0.15.48 | No change in pstack. Upstream repo head `ca782ed`. No new issues or PRs. #25 has had no reply for four days since we asked for a smaller version. #18 is still a draft. The upstream PRs we watch are all still open. |
