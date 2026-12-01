@@ -4,6 +4,7 @@ Each check against [`cursor/plugins/pstack`](https://github.com/cursor/plugins/t
 
 | Date | Upstream | Result |
 |---|---|---|
+| 2026-12-01 | 0.15.50 @ `eb55343` | Second check today, on request. Still no upstream change, no new issues or PRs. #25 quiet for 11 days; #18 still a draft; watched upstream PRs unchanged. |
 | 2026-12-01 | 0.15.50 @ `eb55343` | No upstream change since the 0.15.50 sync. No new issues or PRs. #25 has had no reply for 11 days; #18 is still a draft. |
 | 2026-11-30 | 0.15.50 @ `eb55343` | Synced. Upstream tightened the /statechart skill prose (SKILL.md and references/render.md, wording only). Clean merge; statechart still matches upstream apart from its Codex file; README unchanged; 59 skills found; codex-policy check clean. No new issues; #25 and #18 unchanged. |
 | 2026-11-30 | 0.15.49 @ `4d5593e` | No upstream change since yesterday. No new issues or PRs. #25 has had no reply for 10 days; #18 is still a draft. Watched upstream PRs unchanged. |
