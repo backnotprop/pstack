@@ -20,7 +20,7 @@ BODY = MARK + "policy:\n  allow_implicit_invocation: false\n"
 
 
 def explicit_only(skill_md: pathlib.Path) -> bool:
-    lines = skill_md.read_text().splitlines()
+    lines = skill_md.read_text(encoding="utf-8").splitlines()
     if not lines or lines[0].strip() != "---":
         return False
     for line in lines[1:]:
@@ -43,16 +43,16 @@ def main() -> int:
     }
     stale = []
     for path in sorted(want):
-        if path.exists() and not path.read_text().startswith(MARK):
+        if path.exists() and not path.read_text(encoding="utf-8").startswith(MARK):
             print(f"left alone, not written by this script: {path}")
             continue
-        if not path.exists() or path.read_text() != BODY:
+        if not path.exists() or path.read_text(encoding="utf-8") != BODY:
             stale.append(path)
             if not check:
                 path.parent.mkdir(exist_ok=True)
-                path.write_text(BODY)
+                path.write_text(BODY, encoding="utf-8")
     for path in sorted(skills.glob("*/agents/openai.yaml")):
-        if path in want or not path.read_text().startswith(MARK):
+        if path in want or not path.read_text(encoding="utf-8").startswith(MARK):
             continue
         stale.append(path)
         if not check:
