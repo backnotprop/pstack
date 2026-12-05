@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="244" viewBox="0 0 960 244" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="268" viewBox="0 0 960 268" role="img" aria-labelledby="title desc">
   <title id="title">How the pstack mirror works</title>
-  <desc id="desc">cursor/plugins/pstack is kept in sync with the mirror backnotprop/pstack. npx skills add backnotprop/pstack installs it into Claude Code, Codex, Pi, Cursor, OpenCode, and other agents.</desc>
+  <desc id="desc">cursor/plugins/pstack is kept in sync with the mirror backnotprop/pstack. npx skills add backnotprop/pstack installs it into Claude Code, Codex, Pi, Cursor, OpenCode, Antigravity, and other agents.</desc>
   <style>
     .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif; }
     .mono { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace; }
@@ -24,10 +24,10 @@
     </marker>
   </defs>
 
-  <rect x="0.5" y="0.5" width="959" height="243" rx="16" fill="#f6f8fa" stroke="#d4d8de"/>
-  <rect x="0.5" y="0.5" width="959" height="243" rx="16" fill="url(#dots)"/>
+  <rect x="0.5" y="0.5" width="959" height="267" rx="16" fill="#f6f8fa" stroke="#d4d8de"/>
+  <rect x="0.5" y="0.5" width="959" height="267" rx="16" fill="url(#dots)"/>
 
-  <g transform="translate(0 -70)">
+  <g transform="translate(0 -64)">
   <!-- upstream -> mirror -->
   <path class="wire" d="M276 197 L337 197" marker-end="url(#arrow)"/>
   <path class="spark s1" d="M276 197 L337 197" pathLength="100"/>
@@ -44,37 +44,42 @@
   <text x="342" y="263" class="mono mfg" font-size="11.5">npx skills add backnotprop/pstack</text>
 
   <!-- mirror -> agent harnesses -->
-  <path class="wire" d="M576 197 L610 197 C 658 197, 656 117, 704 117"/>
-  <path class="wire" d="M576 197 L610 197 C 658 197, 656 149, 704 149"/>
-  <path class="wire" d="M576 197 L610 197 C 658 197, 656 181, 704 181"/>
-  <path class="wire" d="M576 197 L610 197 C 658 197, 656 213, 704 213"/>
-  <path class="wire" d="M576 197 L610 197 C 658 197, 656 245, 704 245"/>
-  <path class="wire" d="M576 197 L610 197 C 658 197, 656 277, 704 277"/>
-  <path class="spark s2" d="M576 197 L610 197 C 658 197, 656 117, 704 117" pathLength="100"/>
-  <path class="spark s2" d="M576 197 L610 197 C 658 197, 656 149, 704 149" pathLength="100"/>
-  <path class="spark s2" d="M576 197 L610 197 C 658 197, 656 181, 704 181" pathLength="100"/>
-  <path class="spark s2" d="M576 197 L610 197 C 658 197, 656 213, 704 213" pathLength="100"/>
-  <path class="spark s2" d="M576 197 L610 197 C 658 197, 656 245, 704 245" pathLength="100"/>
-  <path class="spark s2" d="M576 197 L610 197 C 658 197, 656 277, 704 277" pathLength="100"/>
+  <path class="wire" d="M576 197 L610 197 C 658 197, 656 101, 704 101"/>
+  <path class="wire" d="M576 197 L610 197 C 658 197, 656 133, 704 133"/>
+  <path class="wire" d="M576 197 L610 197 C 658 197, 656 165, 704 165"/>
+  <path class="wire" d="M576 197 L610 197 C 658 197, 656 197, 704 197"/>
+  <path class="wire" d="M576 197 L610 197 C 658 197, 656 229, 704 229"/>
+  <path class="wire" d="M576 197 L610 197 C 658 197, 656 261, 704 261"/>
+  <path class="wire" d="M576 197 L610 197 C 658 197, 656 293, 704 293"/>
+  <path class="spark s2" d="M576 197 L610 197 C 658 197, 656 101, 704 101" pathLength="100"/>
+  <path class="spark s2" d="M576 197 L610 197 C 658 197, 656 133, 704 133" pathLength="100"/>
+  <path class="spark s2" d="M576 197 L610 197 C 658 197, 656 165, 704 165" pathLength="100"/>
+  <path class="spark s2" d="M576 197 L610 197 C 658 197, 656 197, 704 197" pathLength="100"/>
+  <path class="spark s2" d="M576 197 L610 197 C 658 197, 656 229, 704 229" pathLength="100"/>
+  <path class="spark s2" d="M576 197 L610 197 C 658 197, 656 261, 704 261" pathLength="100"/>
+  <path class="spark s2" d="M576 197 L610 197 C 658 197, 656 293, 704 293" pathLength="100"/>
   <circle cx="610" cy="197" r="3" fill="#5537eb"/>
 
-  <rect x="704" y="104" width="216" height="26" rx="7" fill="#ffffff" stroke="#d4d8de"/>
-  <circle cx="718" cy="117" r="3" fill="#5537eb" stroke="#5537eb" stroke-width="1.2"/>
-  <text x="730" y="121.5" class="sans fg" font-size="13" font-weight="500">Claude Code</text>
-  <rect x="704" y="136" width="216" height="26" rx="7" fill="#ffffff" stroke="#d4d8de"/>
-  <circle cx="718" cy="149" r="3" fill="#5537eb" stroke="#5537eb" stroke-width="1.2"/>
-  <text x="730" y="153.5" class="sans fg" font-size="13" font-weight="500">Codex</text>
-  <rect x="704" y="168" width="216" height="26" rx="7" fill="#ffffff" stroke="#d4d8de"/>
-  <circle cx="718" cy="181" r="3" fill="#5537eb" stroke="#5537eb" stroke-width="1.2"/>
-  <text x="730" y="185.5" class="sans fg" font-size="13" font-weight="500">Pi</text>
-  <rect x="704" y="200" width="216" height="26" rx="7" fill="#ffffff" stroke="#d4d8de"/>
-  <circle cx="718" cy="213" r="3" fill="#5537eb" stroke="#5537eb" stroke-width="1.2"/>
-  <text x="730" y="217.5" class="sans fg" font-size="13" font-weight="500">Cursor</text>
-  <rect x="704" y="232" width="216" height="26" rx="7" fill="#ffffff" stroke="#d4d8de"/>
-  <circle cx="718" cy="245" r="3" fill="#5537eb" stroke="#5537eb" stroke-width="1.2"/>
-  <text x="730" y="249.5" class="sans fg" font-size="13" font-weight="500">OpenCode</text>
-  <rect x="704" y="264" width="216" height="26" rx="7" fill="#ffffff" stroke="#d4d8de" stroke-dasharray="3 3"/>
-  <circle cx="718" cy="277" r="3" fill="#ffffff" stroke="#5537eb" stroke-width="1.2"/>
-  <text x="730" y="281.5" class="sans mfg" font-size="13" font-weight="400">+ other agents</text>
+  <rect x="704" y="88" width="216" height="26" rx="7" fill="#ffffff" stroke="#d4d8de"/>
+  <circle cx="718" cy="101" r="3" fill="#5537eb" stroke="#5537eb" stroke-width="1.2"/>
+  <text x="730" y="105.5" class="sans fg" font-size="13" font-weight="500">Claude Code</text>
+  <rect x="704" y="120" width="216" height="26" rx="7" fill="#ffffff" stroke="#d4d8de"/>
+  <circle cx="718" cy="133" r="3" fill="#5537eb" stroke="#5537eb" stroke-width="1.2"/>
+  <text x="730" y="137.5" class="sans fg" font-size="13" font-weight="500">Codex</text>
+  <rect x="704" y="152" width="216" height="26" rx="7" fill="#ffffff" stroke="#d4d8de"/>
+  <circle cx="718" cy="165" r="3" fill="#5537eb" stroke="#5537eb" stroke-width="1.2"/>
+  <text x="730" y="169.5" class="sans fg" font-size="13" font-weight="500">Pi</text>
+  <rect x="704" y="184" width="216" height="26" rx="7" fill="#ffffff" stroke="#d4d8de"/>
+  <circle cx="718" cy="197" r="3" fill="#5537eb" stroke="#5537eb" stroke-width="1.2"/>
+  <text x="730" y="201.5" class="sans fg" font-size="13" font-weight="500">Cursor</text>
+  <rect x="704" y="216" width="216" height="26" rx="7" fill="#ffffff" stroke="#d4d8de"/>
+  <circle cx="718" cy="229" r="3" fill="#5537eb" stroke="#5537eb" stroke-width="1.2"/>
+  <text x="730" y="233.5" class="sans fg" font-size="13" font-weight="500">OpenCode</text>
+  <rect x="704" y="248" width="216" height="26" rx="7" fill="#ffffff" stroke="#d4d8de"/>
+  <circle cx="718" cy="261" r="3" fill="#5537eb" stroke="#5537eb" stroke-width="1.2"/>
+  <text x="730" y="265.5" class="sans fg" font-size="13" font-weight="500">Antigravity</text>
+  <rect x="704" y="280" width="216" height="26" rx="7" fill="#ffffff" stroke="#d4d8de" stroke-dasharray="3 3"/>
+  <circle cx="718" cy="293" r="3" fill="#ffffff" stroke="#5537eb" stroke-width="1.2"/>
+  <text x="730" y="297.5" class="sans mfg" font-size="13" font-weight="400">+ other agents</text>
   </g>
 </svg>
