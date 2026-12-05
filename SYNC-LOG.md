@@ -4,6 +4,7 @@ Each check against [`cursor/plugins/pstack`](https://github.com/cursor/plugins/t
 
 | Date | Upstream | Result |
 |---|---|---|
+| 2026-12-05 | 0.15.51 @ `aa9d1df` | Merged #29 (Kasakir-AI): Antigravity support. Adds `docs/harness/antigravity.md` and Antigravity entries in the Harness section of `skills/poteto-mode/SKILL.md`, the scope asked of #25. Trial merge clean; 60 skills found; codex-policy 59 skills, 0 stale. Antigravity tool names and paths are from the author's own `agy` test. No upstream change. |
 | 2026-12-05 | 0.15.51 @ `aa9d1df` | No upstream change since the 0.15.51 sync. No new issues or PRs. #25 not cut down yet (last activity 12-03); #18 still a draft; watched upstream PRs unchanged. |
 | 2026-12-04 | 0.15.51 @ `aa9d1df` | Check on request. No upstream change, no new issues or PRs. #25 not cut down yet (last activity 12-03); #18 still a draft; watched upstream PRs unchanged. |
 | 2026-12-04 | 0.15.51 @ `aa9d1df` | Merged #28 (cig13zs): `mirror-assets/codex-policy.py` now reads and writes UTF-8 explicitly, so it no longer crashes under an ASCII locale. Reproduced the crash on main and verified the fix; output unchanged (59 skills, 0 stale). No upstream change. |
