@@ -4,6 +4,7 @@ Each check against [`cursor/plugins/pstack`](https://github.com/cursor/plugins/t
 
 | Date | Upstream | Result |
 |---|---|---|
+| 2026-12-05 | 0.15.51 @ `aa9d1df` | No upstream change since the 0.15.51 sync. No new issues or PRs. #25 not cut down yet (last activity 12-03); #18 still a draft; watched upstream PRs unchanged. |
 | 2026-12-04 | 0.15.51 @ `aa9d1df` | Check on request. No upstream change, no new issues or PRs. #25 not cut down yet (last activity 12-03); #18 still a draft; watched upstream PRs unchanged. |
 | 2026-12-04 | 0.15.51 @ `aa9d1df` | Merged #28 (cig13zs): `mirror-assets/codex-policy.py` now reads and writes UTF-8 explicitly, so it no longer crashes under an ASCII locale. Reproduced the crash on main and verified the fix; output unchanged (59 skills, 0 stale). No upstream change. |
 | 2026-12-03 | 0.15.51 @ `aa9d1df` | Synced. Upstream added `/no-prose` (audit agent-facing prose, encode rules as checks, prune the rest by blinded ablation), stricter eval playbook controls, and a /reframe recipe. One conflict in playbooks/eval.md: took upstream and kept the mirror's harness-neutral transcript wording in step 6. `/no-prose` inventory now names Claude Code and `.agents/` rules and skills folders too, and it got its Codex file. README: added a `no-prose` row (needs `poteto-mode`, `principle-encode-lessons-in-structure`). 60 skills found; codex-policy 59 skills, clean. #25 author merged main into the PR branch but did not cut it down; #18 still a draft. |
