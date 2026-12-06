@@ -1,0 +1,187 @@
+{
+  "readme": {
+    "path": "README.md",
+    "marker": "<!-- mirror:end -->"
+  },
+  "changed": [
+    {
+      "path": "agents/comment-sicko.md",
+      "reason": "#14: keeps comments about outside rules and marks them for review instead of deleting them."
+    },
+    {
+      "path": "skills/arena/SKILL.md",
+      "reason": "Harness-neutral rewrite (MIRROR.md step 2): settings file and subagent names per harness."
+    },
+    {
+      "path": "skills/automate-me/SKILL.md",
+      "reason": "Harness-neutral rewrite: skill and transcript folders, and structured-question tool names per harness."
+    },
+    {
+      "path": "skills/create-verification-skill/SKILL.md",
+      "reason": "Harness-neutral rewrite: skills folder per harness."
+    },
+    {
+      "path": "skills/how/SKILL.md",
+      "reason": "Harness-neutral rewrite: read-only subagent name per harness."
+    },
+    {
+      "path": "skills/interrogate/SKILL.md",
+      "reason": "Harness-neutral rewrite: general-purpose subagent name per harness."
+    },
+    {
+      "path": "skills/ketchup/SKILL.md",
+      "reason": "Harness-neutral rewrite: charting tool per harness."
+    },
+    {
+      "path": "skills/maintain-verification-skill/SKILL.md",
+      "reason": "Harness-neutral rewrite: verification-skill folder per harness."
+    },
+    {
+      "path": "skills/no-comments/SKILL.md",
+      "reason": "#14: documents the review-only path for comments about outside rules."
+    },
+    {
+      "path": "skills/no-prose/SKILL.md",
+      "reason": "Harness-neutral rewrite: rules and skills folders per harness."
+    },
+    {
+      "path": "skills/poteto-help/SKILL.md",
+      "reason": "Harness-neutral rewrite: settings file and install commands per harness."
+    },
+    {
+      "path": "skills/poteto-mode/SKILL.md",
+      "reason": "Harness-neutral rewrite of Task, transcript, and settings wording, plus the #29 Antigravity entries in the Harness section."
+    },
+    {
+      "path": "skills/poteto-mode/playbooks/authoring-a-skill.md",
+      "reason": "Harness-neutral rewrite: skill folders per harness."
+    },
+    {
+      "path": "skills/poteto-mode/playbooks/autonomous-run.md",
+      "reason": "Harness-neutral rewrite: transcript paths per harness."
+    },
+    {
+      "path": "skills/poteto-mode/playbooks/eval.md",
+      "reason": "Harness-neutral transcript wording kept at step 6 in the 2026-12-03 merge."
+    },
+    {
+      "path": "skills/poteto-mode/playbooks/session-pickup.md",
+      "reason": "Harness-neutral rewrite: transcript paths per harness."
+    },
+    {
+      "path": "skills/poteto-mode/scripts/watch-pr/cli.test.ts",
+      "reason": "#24 (cursor/plugins#1194): test for the fork and control-character fixes."
+    },
+    {
+      "path": "skills/poteto-mode/scripts/watch-pr/github.test.ts",
+      "reason": "#24 (cursor/plugins#1194): test for the fork and control-character fixes."
+    },
+    {
+      "path": "skills/poteto-mode/scripts/watch-pr/github.ts",
+      "reason": "#24 (cursor/plugins#1194): skip pull requests from forks when building a watched stack."
+    },
+    {
+      "path": "skills/poteto-mode/scripts/watch-pr/render.ts",
+      "reason": "#24 (cursor/plugins#1194): strip control characters from review paths, authors, and comment text."
+    },
+    {
+      "path": "skills/poteto-mode/scripts/worktree-audit.sh",
+      "reason": "Harness-neutral rewrite: transcript paths per harness."
+    },
+    {
+      "path": "skills/recall/SKILL.md",
+      "reason": "Harness-neutral rewrite: transcript paths per harness."
+    },
+    {
+      "path": "skills/reflect/SKILL.md",
+      "reason": "Harness-neutral rewrite: transcript path per harness."
+    },
+    {
+      "path": "skills/setup-pstack/SKILL.md",
+      "reason": "Harness-neutral rewrite: settings file per harness."
+    },
+    {
+      "path": "skills/show-me-your-work/SKILL.md",
+      "reason": "Harness-neutral rewrite: transcript paths per harness."
+    },
+    {
+      "path": "skills/swarm/SKILL.md",
+      "reason": "Harness-neutral rewrite: settings file and subagent names per harness."
+    }
+  ],
+  "mirror_only": [
+    {
+      "path": "MIRROR.md",
+      "reason": "Sync instructions; not shipped upstream."
+    },
+    {
+      "path": "SYNC-LOG.md",
+      "reason": "Sync history; not shipped upstream."
+    },
+    {
+      "path": "docs/harness/antigravity.md",
+      "reason": "#29: Antigravity adapter linked from the README Install section."
+    },
+    {
+      "path": "mirror-assets/codex-policy.py",
+      "reason": "#26: writes the generated Codex policy files."
+    },
+    {
+      "path": "mirror-assets/header-dark.svg",
+      "reason": "Mirror README header image."
+    },
+    {
+      "path": "mirror-assets/header-light.svg",
+      "reason": "Mirror README header image."
+    },
+    {
+      "path": "mirror-assets/mirror-policy.json",
+      "reason": "The allowed-difference list this check reads."
+    },
+    {
+      "path": "mirror-assets/sponsor-inbox-dark.svg",
+      "reason": "Mirror README sponsor image."
+    },
+    {
+      "path": "mirror-assets/sponsor-inbox-light.svg",
+      "reason": "Mirror README sponsor image."
+    },
+    {
+      "path": "mirror-assets/sponsor-plannotator-dark.svg",
+      "reason": "Mirror README sponsor image."
+    },
+    {
+      "path": "mirror-assets/sponsor-plannotator-light.svg",
+      "reason": "Mirror README sponsor image."
+    },
+    {
+      "path": "mirror-assets/upstream-manifest.json",
+      "reason": "Pins the upstream revision and the hash of every upstream file."
+    },
+    {
+      "path": "scripts/check_mirror_drift.py",
+      "reason": "The drift check."
+    },
+    {
+      "path": "scripts/test_mirror_drift.py",
+      "reason": "Three-case regression test for the drift check."
+    },
+    {
+      "path": "skills/no-comments/references/comment-sicko.md",
+      "reason": "#14: bundled copy of agents/comment-sicko.md."
+    }
+  ],
+  "generated": [
+    {
+      "glob": "skills/*/agents/openai.yaml",
+      "reason": "#26: written by mirror-assets/codex-policy.py for skills marked disable-model-invocation."
+    }
+  ],
+  "copies": [
+    {
+      "path": "skills/no-comments/references/comment-sicko.md",
+      "from": "agents/comment-sicko.md",
+      "reason": "#14: bundled copy of the Comment Sicko prompt."
+    }
+  ]
+}

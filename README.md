@@ -79,17 +79,17 @@ Many skills were Cursor-specific. They've been rewritten to work in any harness.
 
 Codex ignores the `disable-model-invocation: true` mark that keeps most pstack skills from running unless you call them. So each marked skill also gets an `agents/openai.yaml` that tells Codex the same thing. The skill stays out of Codex's startup prompt, and `$skill` still runs it. ([#26](https://github.com/backnotprop/pstack/issues/26))
 
-The mirror also carries two community fixes that aren't upstream yet:
+The mirror also carries these community changes that aren't upstream yet:
 
 - `no-comments` keeps a comment about an outside rule (a dependency, platform, or protocol) when it can't check the rule, and marks it for review instead of deleting it. A rejected review no longer stops the whole run. ([#14](https://github.com/backnotprop/pstack/issues/14))
 - `watch-pr` no longer adds a pull request from a fork to a watched stack, so a fork's review comments stay out of the agent's context, and it strips control characters from review paths, authors and comment text before printing them. Patch from [cursor/plugins#1194](https://github.com/cursor/plugins/pull/1194). ([cursor/plugins#1193](https://github.com/cursor/plugins/issues/1193))
-<!-- mirror:end -->
+- Antigravity support: `docs/harness/antigravity.md` maps pstack's subagents, questions, and tools to Antigravity's, and the Harness section of `poteto-mode` names its field values. ([#29](https://github.com/backnotprop/pstack/pull/29))
 
 ---
 
-# pstack
-
 [See Pstack Blog](https://x.com/poteto/article/2094457600259842065?lang=en)
+<!-- mirror:end -->
+# pstack
 
 i'm [poteto](https://x.com/poteto). i'm not a president or ceo, but i've worked with millions of lines of code at Meta, Netflix, and Cursor. i'm also on the react core team where i help build and maintain react compiler.
 
