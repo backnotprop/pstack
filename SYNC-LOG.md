@@ -4,6 +4,7 @@ Each check against [`cursor/plugins/pstack`](https://github.com/cursor/plugins/t
 
 | Date | Upstream | Result |
 |---|---|---|
+| 2026-12-14 | 0.15.51 @ `aa9d1df` | No upstream change since the 0.15.51 sync. No new issues or PRs. #25 not cut down yet (last activity 12-03); #18 still a draft; watched upstream PRs unchanged. |
 | 2026-12-13 | 0.15.51 @ `aa9d1df` | No upstream change since the 0.15.51 sync. No new issues or PRs. #25 not cut down yet (last activity 12-03); #18 still a draft; watched upstream PRs unchanged. |
 | 2026-12-12 | 0.15.51 @ `aa9d1df` | No upstream change since the 0.15.51 sync. No new issues or PRs. #25 not cut down yet (last activity 12-03); #18 still a draft; watched upstream PRs unchanged. |
 | 2026-12-11 | 0.15.51 @ `aa9d1df` | No upstream change since the 0.15.51 sync. No new issues or PRs. #25 not cut down yet (last activity 12-03); #18 still a draft; watched upstream PRs unchanged. |
