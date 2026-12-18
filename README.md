@@ -83,7 +83,7 @@ The mirror also carries three community fixes that aren't upstream yet:
 
 - `no-comments` keeps a comment about an outside rule (a dependency, platform, or protocol) when it can't check the rule, and marks it for review instead of deleting it. A rejected review no longer stops the whole run. ([#14](https://github.com/backnotprop/pstack/issues/14))
 - `watch-pr` no longer adds a pull request from a fork to a watched stack, so a fork's review comments stay out of the agent's context, and it strips control characters from review paths, authors and comment text before printing them. Patch from [cursor/plugins#1194](https://github.com/cursor/plugins/pull/1194). ([cursor/plugins#1193](https://github.com/cursor/plugins/issues/1193))
-- In Claude Code, `setup-pstack` writes each model as `<model> <effort>`, such as `opus high`. Claude Code's `Agent` tool takes these values and rejects Cursor slugs like `claude-opus-5-5-high-fast`. ([#32](https://github.com/backnotprop/pstack/pull/32))
+- Model names work in any harness. `setup-pstack` writes each model in the form your subagent tool takes, such as `opus high` in Claude Code, which rejects Cursor slugs like `claude-opus-5-5-high-fast`. `poteto-agent` no longer names a Cursor model, so a spawn without a model runs on the parent's model. ([#32](https://github.com/backnotprop/pstack/pull/32), [#33](https://github.com/backnotprop/pstack/pull/33))
 <!-- mirror:end -->
 
 ---
