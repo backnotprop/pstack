@@ -4,6 +4,7 @@ Each check against [`cursor/plugins/pstack`](https://github.com/cursor/plugins/t
 
 | Date | Upstream | Result |
 |---|---|---|
+| 2026-12-17 | 0.15.51 @ `aa9d1df` | Merged #32 (hanjukim): in Claude Code, `setup-pstack` writes `<model> <effort>` values the `Agent` tool accepts instead of Cursor slugs. Only `skills/setup-pstack/SKILL.md`, every added sentence scoped to Claude Code. Trial merge clean; codex-policy 59 skills, 0 stale. README community-fix line added. #33 (drop poteto-agent `model:` line) held for the owner: it changes Cursor and Antigravity behavior too. No upstream change. |
 | 2026-12-17 | 0.15.51 @ `aa9d1df` | No upstream change since the 0.15.51 sync. No new issues or PRs. #25 not cut down yet (no new commits since 12-03); #18 still a draft; watched upstream PRs unchanged. |
 | 2026-12-16 | 0.15.51 @ `aa9d1df` | Check on request. Pulled first; no new README edits on origin. No upstream change, no new issues or PRs. #25 got an approving review from a third party (spaxe-dev) but no new commits; still not cut down. #18 still a draft; watched upstream PRs unchanged. |
 | 2026-12-16 | 0.15.51 @ `aa9d1df` | No upstream change since the 0.15.51 sync. No new issues or PRs. #25 not cut down yet (last activity 12-03); #18 still a draft; watched upstream PRs unchanged. |
