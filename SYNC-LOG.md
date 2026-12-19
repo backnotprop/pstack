@@ -4,6 +4,7 @@ Each check against [`cursor/plugins/pstack`](https://github.com/cursor/plugins/t
 
 | Date | Upstream | Result |
 |---|---|---|
+| 2026-12-19 | 0.15.51 @ `aa9d1df` | No upstream change since the 0.15.51 sync. No new issues or PRs. #25 not cut down yet; #18 still a draft; watched upstream PRs unchanged. |
 | 2026-12-18 | 0.15.51 @ `aa9d1df` | Check on request. Pulled first; no new README edits on origin. No upstream change, no new issues or PRs (#33 got only its author's thank-you). #25 not cut down yet; #18 still a draft; watched upstream PRs unchanged. |
 | 2026-12-18 | 0.15.51 @ `aa9d1df` | No upstream change since the 0.15.51 sync. No new issues or PRs since #32 and #33 (both merged 12-17). #25 not cut down yet; #18 still a draft; watched upstream PRs unchanged. |
 | 2026-12-17 | 0.15.51 @ `aa9d1df` | On request, made model handling harness-agnostic. Merged #33 (hanjukim): `poteto-agent` names no model, so a spawn without one runs on the parent's model in every harness. Generalized #32's Claude Code mapping in `setup-pstack` to "Model values outside Cursor" (family + effort in the tool's own form, `inherit-parent` when the family can't run). poteto-mode Harness section gained a **Models** bullet (translate slugs, pass a model on every spawn); dropped the stale "poteto-agent defaults to Opus 5.5" reason. Antigravity adapter: removed the claim that the loader skips poteto-agent. Left upstream's `docs/harness/claude-code.md` as is. codex-policy 59 skills, 0 stale. |
