@@ -4,6 +4,7 @@ Each check against [`cursor/plugins/pstack`](https://github.com/cursor/plugins/t
 
 | Date | Upstream | Result |
 |---|---|---|
+| 2026-12-19 | 0.15.51 @ `aa9d1df` | Merged #34 (0sahil): Hermes Agent support. Adds `docs/harness/hermes.md` and a Hermes entry in the Harness section of `skills/poteto-mode/SKILL.md`, the same shape as #29. Mappings come from the author's five Hermes test runs. Hermes has no per-call model, so roles run on the parent model, which fits the 12-17 model change. Trial merge clean; codex-policy 59 skills, 0 stale. No upstream change. |
 | 2026-12-19 | 0.15.51 @ `aa9d1df` | No upstream change since the 0.15.51 sync. No new issues or PRs. #25 not cut down yet; #18 still a draft; watched upstream PRs unchanged. |
 | 2026-12-18 | 0.15.51 @ `aa9d1df` | Check on request. Pulled first; no new README edits on origin. No upstream change, no new issues or PRs (#33 got only its author's thank-you). #25 not cut down yet; #18 still a draft; watched upstream PRs unchanged. |
 | 2026-12-18 | 0.15.51 @ `aa9d1df` | No upstream change since the 0.15.51 sync. No new issues or PRs since #32 and #33 (both merged 12-17). #25 not cut down yet; #18 still a draft; watched upstream PRs unchanged. |
