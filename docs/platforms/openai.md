@@ -37,7 +37,7 @@ The plugin lands in `~/.codex/plugins/cache/pstack/pstack/<version>/`, and the v
 | Root `plugin.json` | Reads it as the manifest, takes skills from `./skills`, and loads `interface`, `onboardingSkill`, and `hooks` (`./hooks/codex-hooks.json`) from `extensions.com.openai`. | ran, source |
 | `hooks/codex-hooks.json`, `scripts/session-start.mjs` | Loads 1 `SessionStart` hook (`source: "plugin"`, `trustStatus: "untrusted"` until trusted). All 60 skills still load and run cleanly while the hook is untrusted. | ran |
 | `skills/` | Loads all 60 as `pstack:<name>`. | ran |
-| `skills/<name>/agents/openai.yaml` | Keeps the 59 marked skills out of the model's skill list. The user still runs them by name. | ran |
+| `skills/<name>/agents/openai.yaml` | Keeps the 45 marked explicit-only skills out of the model's skill list, while exposing the 15 model-invocable skills. The user still runs any skill by name. | ran |
 | `disable-model-invocation` in `SKILL.md` | Ignores it. | repo |
 | `agents/` | Ignores it (this mirror also drops the `model:` line from `agents/poteto-agent.md`). Codex takes subagent types only from its own `agents` folders. See [custom agents](#custom-agents). | ran, docs |
 | Root `hooks.json`, `hooks/claude-hooks.json`, `.antigravity-plugin/plugin.json`, `.claude-plugin/plugin.json`, `.cursor-plugin/plugin.json` | Ignores them with zero warnings or errors. | ran, source |
@@ -58,7 +58,7 @@ The plugin lands in `~/.codex/plugins/cache/pstack/pstack/<version>/`, and the v
 | Logo | None | `./assets/logo.png` |
 | Onboarding skill | None | `pstack:setup-pstack` |
 | Policy | `AVAILABLE` and `ON_INSTALL`, by default | The same, stated in the file |
-| Skills | 60, with 59 kept out of the model's list | The same |
+| Skills | 60, with 45 kept out of the model's list | The same |
 | Hooks | 0 | 1 (`SessionStart`, `trustStatus: "untrusted"` until approved) |
 
 The terminal UI shows the short description in a list row and cuts off a long one (source). It does not show the logo (source). Nobody has looked at the result in the desktop app.
@@ -152,7 +152,7 @@ When a sync changes `description` or `author` in the root manifest, preserve `ex
 
 Behavior verified against a local loopback `/responses` capture stub on Codex CLI 0.175.0 (ran):
 
-- `scripts/session-start.mjs` emits `{"hookSpecificOutput":{"hookEventName":"SessionStart","additionalContext":"..."}}` under 1,000 characters even on 130-character spaced paths (709 characters at the repo root and 869 characters on a 130-character spaced path, printing `Plugin root: <pluginRoot>` once, well below Codex's ~2,500-token spill threshold). Codex injects that text verbatim as a `role: "developer"` message. The payload gates reading `skills/poteto-mode/SKILL.md` and `docs/harness/codex.md` on the first tool call, skips a file only if its full text is already in context, opens with a skip guard for spawned workers, and clarifies that the hook note is not user opt-in for user-gated modes (without blocking skill-authorized `spawn_agent`).
+- `scripts/session-start.mjs` emits `{"hookSpecificOutput":{"hookEventName":"SessionStart","additionalContext":"..."}}` under 1,000 characters even on 133-character spaced paths (703 characters at the repo root and 885 characters on a 133-character spaced path, printing `Plugin root: <pluginRoot>` once, well below Codex's ~2,500-token spill threshold). Codex injects that text verbatim as a `role: "developer"` message. The payload gates reading `skills/poteto-mode/SKILL.md` and `docs/harness/codex.md` on the first tool call, skips a file only if its full text is already in context, opens with a skip guard for spawned workers, and tells a non-worker to stay single-agent on casual prompts and follow the adapter before spawning agents, workflows, or swarms.
 - Missing or unknown `--harness` flags, empty or TTY stdin, malformed JSON, and non-object JSON all fail open to `{}` with exit `0` (ran).
 - Subagents spawned via `spawn_agent` fire `SubagentStart` only and do not fire `SessionStart` or receive the parent's `SessionStart` `additionalContext`.
 - `resume` and `fork` would append duplicate `developer` messages on top of the persisted `startup` message, so matcher `"startup|clear|compact"` (plus a script guard) skips them.
@@ -191,7 +191,7 @@ This is everything else considered so far for a Codex-native pstack. Each option
 `interface.defaultPrompt` holds up to three starter prompts, each capped at 128 characters (docs). All 64 manifests in OpenAI's curated repository set it (docs).
 
 - **Adds.** One click from the plugin's page to a first task.
-- **Costs.** 59 of the 60 skills are explicit-only, so a prompt in plain words starts none of them. The model sees only `pstack:setup-pstack`, and onboarding already covers that skill. A useful prompt would have to carry a mention, such as `$pstack:poteto-mode`. The terminal UI turns a typed `$name` into a mention itself (source). Nobody could check whether the desktop app does the same for a starter prompt.
+- **Costs.** 45 of the 60 skills (including `poteto-mode` and all 24 `principle-*` skills) are explicit-only, while 15 workflow, review, and writing skills are model-invocable. Onboarding already covers `pstack:setup-pstack`, and starting `/poteto-mode` manually still requires a mention such as `$pstack:poteto-mode`. The terminal UI turns a typed `$name` into a mention itself (source). Nobody could check whether the desktop app does the same for a starter prompt.
 - **Tested.** `codex debug prompt-input` with `$pstack:how` in the prompt text added no skill to the model's input (ran). That command does not pass through the composer. One curated plugin starts each of its prompts with its own mention, `@Zotero`, and no curated prompt names a skill with `$` (docs).
 
 ### The rest of the plugin card

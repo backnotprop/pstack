@@ -107,7 +107,7 @@ Skills that spawn subagents point to the Subagents section of `poteto-mode` to p
 
 Many skills were Cursor-specific. They've been rewritten to work in any harness.
 
-Codex ignores the `disable-model-invocation: true` mark that keeps most pstack skills from running unless you call them. So each marked skill also gets an `agents/openai.yaml` that tells Codex the same thing. The skill stays out of Codex's startup prompt, and `$skill` still runs it. ([#26](https://github.com/backnotprop/pstack/issues/26))
+This mirror enables progressive disclosure (model-invocable) on 15 selected workflow, architecture, verification, and writing skills via `mirror-assets/skill-disclosure.py`, keeping the remaining 45 skills (including all 24 `principle-*` skills and `poteto-mode`) explicit-only. Codex ignores `disable-model-invocation: true`, so `mirror-assets/codex-policy.py` generates `agents/openai.yaml` for those 45 marked skills to match. Each explicit-only skill stays out of Codex's startup prompt, and `$skill` still runs it. ([#26](https://github.com/backnotprop/pstack/issues/26))
 
 Plugin installs in Antigravity (`hooks.json`), Claude Code (`hooks/claude-hooks.json`), and Codex (`hooks/codex-hooks.json`) run `scripts/session-start.mjs` on `SessionStart` to enter poteto-mode automatically before the first tool call on a task and point the agent to the active harness adapter, while keeping `/poteto-mode` as the single manual slash skill. Set `PSTACK_DISABLE_SESSION_HOOK=1` or create `~/.agents/pstack-session-hook-off` to opt out.
 

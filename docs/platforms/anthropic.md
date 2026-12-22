@@ -49,14 +49,16 @@ An update needs a new version. `claude plugin update` installed new files only w
 | `docs/`, `README.md`, `scripts/` | Copies them with the plugin, so the adapters and hook script are on disk. | ran |
 | `.agents/`, `.antigravity-plugin/`, `.grok-plugin/`, root `hooks.json`, `hooks/codex-hooks.json` | Ignores them. `claude plugin validate --strict` and install pass with zero warnings. | ran |
 
-`claude plugin details pstack@pstack` projects about 3,600 tokens that pstack adds to every session (ran). The projection counts a share for each of the 60 skills, the 59 explicit-only ones included. Nobody has checked a live session against it.
+`claude plugin details pstack@pstack` projects about 3,600 tokens that pstack adds to every session (ran). The projection counts a share for each of the 60 skills, the 45 explicit-only ones included. Live model catalog filtering in Claude Code is untested.
 
 ## Runtime
 
 Two adapters cover Claude:
 
-- [`docs/harness/claude-code.md`](../harness/claude-code.md) is Cursor's and stays untouched in this mirror so upstream syncs remain clean. A sync brings its changes.
+- [`docs/harness/claude-code.md`](../harness/claude-code.md) is Cursor's with one mirror bug fix updating the `poteto-agent` `model:` row now that `agents/poteto-agent.md` omits `model:`.
 - [`docs/harness/claude-cowork.md`](../harness/claude-cowork.md) is this mirror's. It lists what differs in Cowork: the shell tool, blocked background subagents, and a `~/.claude` folder that Cowork does not read, so the model rule never loads.
+
+When running Claude Code through a single-model proxy such as `clxai` (`claude-xai-shim`), `grok.settings.json` aliases `opus`, `sonnet`, `haiku`, and `CLAUDE_CODE_SUBAGENT_MODEL` to `grok-4.7` and leaves `fable` unmapped, while the shim rejects any model outside `ALLOWED_MODELS` (source). Replace `fable high` with `inherit-parent` or `opus <effort>` in `/setup-pstack` under a single-model proxy so subagent calls are not rejected.
 
 The Harness section of poteto-mode points to both, and `scripts/session-start.mjs` points Claude directly to `docs/harness/claude-code.md` (and `docs/harness/claude-cowork.md` when `mcp__workspace__bash` is active). The relative path in poteto-mode resolves in an installed copy (ran). A standalone install has no `docs/` folder and no hook, so the agent there keeps to the short mappings in that section.
 
@@ -103,7 +105,7 @@ The Harness section of poteto-mode points to both, and `scripts/session-start.mj
 
 - **Wrapped schema and exec form.** `hooks/claude-hooks.json` wraps events in `{"hooks": {"SessionStart": [...]}}` and uses exec form (`"command": "node"`, `"args": ["${CLAUDE_PLUGIN_ROOT}/scripts/session-start.mjs", "--harness", "claude"]`, `"timeout": 10`). Exec form passes `--strict`, works on Windows without Git Bash, and handles spaces in plugin paths (ran).
 - **Matcher `"startup|clear|compact"` and delegate guards.** Injects on fresh sessions, `/clear`, and post-compaction while skipping `resume` and `fork`, because Claude Code persists prior `SessionStart` context in the transcript and replays it on resume and fork (docs). Subagents spawned with `Agent` fire `SubagentStart`, not `SessionStart` (docs). `scripts/session-start.mjs` also skips `SessionStart` structurally when `agent_type` is `pstack:poteto-agent` or `pstack:comment-sicko`, and opens the injected note with a guard for spawned workers, split-pane teammates (which run as separate `claude` sessions), and workflow agents.
-- **Work-gated payload under the 10,000-character stdout cap.** On Claude Code 2.1.355, emitting `skills/poteto-mode/SKILL.md` (15.7 KB) verbatim exceeded the 10,000-character cap and spilled to a 2,000-character preview file (ran). `scripts/session-start.mjs` prints `Plugin root: <pluginRoot>` once and uses relative paths after it, keeping the `hookSpecificOutput.additionalContext` payload under 1,000 characters even on 130-character spaced cache paths (799 characters at the repo root and 959 characters on a 130-character spaced path) (ran). It gates reading `skills/poteto-mode/SKILL.md`, `docs/harness/claude-code.md`, and (when `mcp__workspace__bash` is active) `docs/harness/claude-cowork.md` on the first tool call, skips a file only if its full text is already in context, states that the note is not user opt-in for user-gated modes (without blocking skill-authorized subagents), and requires starting every subagent prompt with `Read <pluginRoot>/skills/poteto-mode/worker.md before anything else.`.
+- **Work-gated payload under the 10,000-character stdout cap.** On Claude Code 2.1.355, emitting `skills/poteto-mode/SKILL.md` (15.7 KB) verbatim exceeded the 10,000-character cap and spilled to a 2,000-character preview file (ran). `scripts/session-start.mjs` prints `Plugin root: <pluginRoot>` once and uses relative paths after it, keeping the `hookSpecificOutput.additionalContext` payload under 1,000 characters even on 133-character spaced cache paths (793 characters at the repo root and 975 characters on a 133-character spaced path) (ran). It gates reading `skills/poteto-mode/SKILL.md`, `docs/harness/claude-code.md`, and (when `mcp__workspace__bash` is active) `docs/harness/claude-cowork.md` on the first tool call, skips a file only if its full text is already in context, tells a non-worker to stay single-agent on casual prompts and follow the adapter before spawning agents, workflows, or swarms, and requires starting every subagent prompt with `Read <pluginRoot>/skills/poteto-mode/worker.md before anything else.`.
 - **Strict fail-open I/O.** Missing or unknown `--harness` flags, empty or TTY stdin, malformed JSON, and non-object JSON all emit `{}` and exit `0` (ran).
 - **Cowork and claude.ai compatibility.** Cowork loads and runs plugin hooks and rejects plugins with a top-level `bin/` directory, so the hook script lives in `scripts/` (docs). claude.ai Chat ignores hooks without failing load (docs).
 - **Dual opt-out and macOS GUI `node` `PATH`.** Set `PSTACK_DISABLE_SESSION_HOOK=1` (or `true`, case-insensitive, while `0` and `false` keep the hook active) in the environment, or create `~/.agents/pstack-session-hook-off` for GUI apps launched from the macOS Dock or Spotlight that do not inherit shell env vars. `/poteto-mode` remains the single manual slash skill. On macOS, Claude Desktop launched from the Dock inherits launchd's minimal `PATH`, so users whose `node` comes only from `nvm` or another shell-managed version manager need `node` on launchd's `PATH` or symlinked at `/usr/local/bin/node` or `/opt/homebrew/bin/node`. Otherwise the hook exits 127 and fails open silently (untested in Desktop).
@@ -163,7 +165,7 @@ Anthropic also says that the `name` in a marketplace entry is an immutable slug,
 
 ## Open questions
 
-- Does a live session keep the 59 explicit-only skills out of the model's list? The projection above counts them.
+- Does a live session keep the 45 explicit-only skills out of the model's list? The projection above counts them.
 - How does a claude.ai account add a GitHub marketplace, and does Cowork then list pstack and execute `hooks/claude-hooks.json` (untested)?
 - Do the Cowork rows hold in a live session (untested)?
 
