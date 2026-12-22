@@ -44,7 +44,7 @@ The providers use different words for one thing, and sometimes one word for diff
 | Directory | A public catalog that a provider hosts. | |
 | Standalone skills | Skill folders that the `skills` CLI copies into a harness, with no plugin. | |
 | Adapter | A page in `docs/harness/` that maps the Cursor names in pstack skills to one harness. | |
-| Client extension | Provider-only data in the portable manifest, under `extensions.<namespace>`. | Codex also reads it from a file of its own, `.codex-plugin/plugin.json`. These pages call that file the metadata file. |
+| Client extension | Provider-only data in the portable manifest, under `extensions.<namespace>`, such as `extensions.com.openai` in root `plugin.json`. | |
 
 ## Five questions place any setup
 
@@ -66,12 +66,13 @@ Each cell has its basis on the provider's page.
 | Surfaces | Cursor | Terminal, desktop app, claude.ai | Codex CLI, ChatGPT desktop app, IDE extension | Antigravity CLI, App, IDE | `grok` terminal app |
 | Marketplace file it reads | `.cursor-plugin/marketplace.json` | `.claude-plugin/marketplace.json` | `.agents/plugins/marketplace.json`, then `.claude-plugin/marketplace.json` | None | `.grok-plugin/marketplace.json`, then `.claude-plugin/marketplace.json` |
 | Marketplace file pstack ships | None. Cursor's own repository lists pstack. | `.claude-plugin/marketplace.json` | `.agents/plugins/marketplace.json` | None | `.grok-plugin/marketplace.json` |
-| Manifest it reads | `.cursor-plugin/plugin.json` | `.claude-plugin/plugin.json` | Root `plugin.json`, with `.codex-plugin/plugin.json` on top | Root `plugin.json` | Root `plugin.json` |
-| Loads from pstack | Everything | Skills, both subagents | Skills | Skills, one subagent | Skills, both subagents |
-| A skill is typed as | `/name` | `/pstack:name` | `$pstack:name` | `/pstack:name` | `/name` |
-| Explicit-only skills | Frontmatter | Frontmatter | `agents/openai.yaml` | Not checked | Frontmatter |
+| Manifest it reads | `.cursor-plugin/plugin.json` | `.claude-plugin/plugin.json` | Root `plugin.json` (with `extensions.com.openai`) | `.antigravity-plugin/plugin.json` (shadows root `plugin.json`) | Root `plugin.json` |
+| Loads from pstack | Everything | Skills, both subagents, `SessionStart` hook | Skills, `SessionStart` hook (after user trusts it) | Skills, both subagents, `SessionStart` hook | Skills, both subagents |
+| `SessionStart` hook | None (`hooks/hooks.json` omitted) | `hooks/claude-hooks.json` | `hooks/codex-hooks.json` | `hooks.json` | None (passive event, stdout ignored) |
+| A skill is typed as | `/name` | `/pstack:name` | `$pstack:name` | `/pstack:name` (CLI `ran`; docs also mention `/name`) | `/name` |
+| Explicit-only skills | Frontmatter | Frontmatter | `agents/openai.yaml` | Frontmatter | Frontmatter |
 | Adapter | Not needed | `claude-code.md`, `claude-cowork.md` | `codex.md` | `antigravity.md` | None yet |
-| State | Native | Installs and loads. No live turn yet. | Installs and loads. No live turn yet. | Contributed. Not re-run. | Installs and loads. No adapter. |
+| State | Native | Validates (`--strict`), installs, live CLI turns verified (via shim). | Installs, hook loads, live CLI turns verified (via shim). | Validates (0 errors), installs, live CLI turns verified (`agy -p`). | Validates, installs, loads. No adapter. `SessionStart` is passive. |
 
 ## Official sources at a glance
 
@@ -93,19 +94,19 @@ pstack skills speak in Cursor's names. This table shows a few of them, to make t
 | --- | --- | --- | --- | --- |
 | `Task` | `Agent` | `spawn_agent` | `invoke_subagent` | `spawn_subagent`, or `task` in its source |
 | `AskQuestion` | `AskUserQuestion` | `request_user_input` | `ask_question` | `ask_user_question` |
-| The todolist | `TodoWrite` | `update_plan` | `update_steps` | `todo_write` |
+| The todolist | `TodoWrite` | `update_plan` | `update_steps` when offered, else reply checklist | `todo_write` |
 | `subagent_type: generalPurpose` | `general-purpose` | Omit `agent_type` | `TypeName: "self"` | Omit `subagent_type` |
 | `run_in_background: true` | Omit | Omit, then collect with `wait_agent` | Omit | `run_in_background`, on by default |
 | `environment: "cloud"` | `isolation: "worktree"` | A git worktree that the worker makes | `Workspace: "branch"` | `isolation: "worktree"` |
-| An always-applied rule | `CLAUDE.md` | `AGENTS.md` | `AGENTS.md` or `GEMINI.md` | `AGENTS.md` or `.grok/rules/` |
-| `poteto-agent` | `pstack:poteto-agent` | Not registered. The message carries the role. | Not registered. The prompt carries the role. | `pstack:poteto-agent` |
+| An always-applied rule | `CLAUDE.md` | `AGENTS.md` | `AGENTS.md`, `GEMINI.md`, or `~/.gemini/config/rules/*.md` (`trigger: always_on`) | `AGENTS.md` or `.grok/rules/` |
+| `poteto-agent` | `pstack:poteto-agent` | Not registered. The message carries the role. | `TypeName: "self"` for write and shell tasks (`agents/poteto-agent.md` loads cleanly after dropping `model:`, but custom agents omitting `tools:` are read-only) | `pstack:poteto-agent` |
 
 ## Open across providers
 
 - No check guards the adapters. Cursor's generator fails its build when a skill uses a Cursor name that its Claude Code adapter lacks. The same check passed by hand on `codex.md` and `antigravity.md`. It is not in this repository.
-- A skill reaches an adapter only through poteto-mode, whose Harness section points to every adapter. Cursor's generated Claude Code tree adds a pointer line to every skill that uses Cursor names. This mirror ships the skills as they are.
-- Five mirror files repeat the plugin's name, and four of them repeat its description: the three marketplace files, the Claude manifest, and the Codex metadata file. A sync keeps them in step by hand, and so does the mirror revision in the Claude version. `mirror-assets/packaging-check.py` fails when one of them is off. Nothing runs that script by itself, because the repository has no CI.
-- The checks behind these pages stop at install and load. No page records a live pstack turn in Claude Code, Codex, Antigravity, or Grok Build, or a look at a desktop app.
+- Plugin installs in Antigravity, Claude Code, and Codex now load poteto-mode and the active adapter automatically via `SessionStart` hooks. Standalone `skills` CLI installs and Grok Build still reach an adapter only through poteto-mode or direct file reads. Cursor's generated Claude Code tree adds a pointer line to every skill that uses Cursor names. This mirror ships the skills as they are.
+- Five mirror files repeat the plugin's name and four repeat its description, alongside `extensions.com.openai.interface` in root `plugin.json`: `.claude-plugin/marketplace.json`, `.agents/plugins/marketplace.json`, `.grok-plugin/marketplace.json`, `.claude-plugin/plugin.json`, and `.antigravity-plugin/plugin.json`. A sync keeps them in step by hand, and so does the mirror revision in `.claude-plugin/plugin.json`. `mirror-assets/packaging-check.py` and `mirror-assets/test-session-start.mjs` verify those invariants, but nothing runs them automatically because the repository has no CI.
+- Live headless CLI turns ran in Antigravity (`agy -p`, signed in on `gemini-4-neon-high`) and in Claude Code (`claude -p`) and Codex (`codex exec`) through the local `grok-4.7` shims (`ran`). Live turns in Grok Build, first-party signed-in Claude Code and Codex accounts, and all desktop apps and web surfaces remain untested.
 
 ## Add a provider
 
