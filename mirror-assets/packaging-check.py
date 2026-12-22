@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 from __future__ import annotations
 
+import importlib.util
 import json
 import os
 import pathlib
@@ -20,6 +21,7 @@ CODEX_HOOKS = "./hooks/codex-hooks.json"
 CODEX_MARKETPLACE = ".agents/plugins/marketplace.json"
 ANTIGRAVITY_HOOKS = "hooks.json"
 SESSION_SCRIPT = "scripts/session-start.mjs"
+DISCLOSURE_SCRIPT = "mirror-assets/skill-disclosure.py"
 AGENTS = ("agents/poteto-agent.md", "agents/comment-sicko.md")
 MATCHER = "startup|clear|compact"
 FORBIDDEN_PATHS = (CODEX_LEGACY, ".codex-plugin", "hooks/hooks.json", "bin")
@@ -63,6 +65,20 @@ def frontmatter_field(path: str, field: str):
         if line.startswith(prefix):
             return line[len(prefix):].strip()
     return None
+
+
+def load_disclosure_module():
+    prev = sys.dont_write_bytecode
+    sys.dont_write_bytecode = True
+    try:
+        spec = importlib.util.spec_from_file_location("skill_disclosure", DISCLOSURE_SCRIPT)
+        if spec is None or spec.loader is None:
+            return None
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        return mod
+    finally:
+        sys.dont_write_bytecode = prev
 
 
 def main() -> int:
@@ -204,6 +220,14 @@ def main() -> int:
                 frontmatter_field(agent_path, "model") is None,
                 f"{agent_path}: must not declare a model frontmatter key",
             )
+
+    expect(pathlib.Path(DISCLOSURE_SCRIPT).is_file(), f"{DISCLOSURE_SCRIPT}: missing disclosure policy script")
+    if pathlib.Path(DISCLOSURE_SCRIPT).is_file():
+        disclosure = load_disclosure_module()
+        expect(disclosure is not None, f"{DISCLOSURE_SCRIPT}: failed to load module")
+        if disclosure is not None:
+            disclosure_problems, _, _ = disclosure.check_skills(pathlib.Path("skills"))
+            problems.extend(disclosure_problems)
 
     rev_status, rev_file = check_mirror_revision(version)
     if rev_status == "skipped":

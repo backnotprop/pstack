@@ -70,6 +70,12 @@ function assertPayloadContent(text, pluginRoot, relativePaths) {
   assert.equal(typeof text, "string");
   assert.ok(text.length < 1000, `expected <1000 chars, got ${text.length}`);
   assert.ok(text.includes(`Plugin root: ${pluginRoot}`));
+  assert.ok(
+    text.includes(
+      "Otherwise, stay single-agent on casual prompts and follow the adapter before spawning agents, workflows, or swarms.",
+    ),
+  );
+  assert.ok(!text.includes("not a user opt-in"));
   const workerAbs = path.join(pluginRoot, "skills/poteto-mode/worker.md");
   assert.ok(
     text.includes(

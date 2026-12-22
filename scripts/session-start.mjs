@@ -104,7 +104,7 @@ function buildMessage(pluginRoot, config) {
     "pstack is active in poteto-mode.",
     `Plugin root: ${pluginRoot}`,
     "If you are a spawned worker, teammate, or workflow agent (`Read .../worker.md` or assigned slice), follow your brief and skip this note.",
-    "Otherwise, this note is not a user opt-in for user-gated modes (unprompted native swarms, Ultracode workflows, or goals).",
+    "Otherwise, stay single-agent on casual prompts and follow the adapter before spawning agents, workflows, or swarms.",
     "Before your first tool call (reading/editing files, commands, planning, review, or agents), read under Plugin root (skip if full text is in context or disabled):",
     "1. skills/poteto-mode/SKILL.md",
     `2. ${config.adapter}`,
