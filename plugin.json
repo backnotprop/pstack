@@ -17,5 +17,20 @@
     "agent-style",
     "subagents",
     "unslop"
-  ]
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "pstack",
+        "shortDescription": "rigorous agent workflows you can parallelize with confidence",
+        "longDescription": "if you want to go fast, go deep first. pstack helps you write less, but higher quality code. rigorous agent workflows you can parallelize with confidence.",
+        "developerName": "Lauren Tan",
+        "category": "Developer Tools",
+        "websiteURL": "https://github.com/netbrah/pstack",
+        "logo": "./assets/logo.png"
+      },
+      "onboardingSkill": "./skills/setup-pstack/SKILL.md",
+      "hooks": "./hooks/codex-hooks.json"
+    }
+  }
 }

@@ -4,8 +4,18 @@ pstack skills use Cursor names. In Codex, read this file once per session, then 
 
 Install pstack as a plugin or as standalone skills:
 
-- Plugin install. Run `codex plugin marketplace add netbrah/pstack`, then `codex plugin add pstack@pstack`. Codex loads the skills and ignores the `agents/` folder. Type a skill as `$pstack:<name>` in Codex. In ChatGPT Work, type `@` and pick the skill. The Codex IDE extension does not load plugins.
-- Standalone skill install. Run `npx skills add netbrah/pstack` to install skills into `.agents/skills/`, or into `~/.agents/skills/` with `-g`. Type a skill as `$<name>`. This install has no `docs/` folder, so it lacks this file. The Harness section of `skills/poteto-mode/SKILL.md` holds the short form.
+- Plugin install. Run `codex plugin marketplace add netbrah/pstack`, then `codex plugin add pstack@pstack`. Codex loads all 60 skills and the `SessionStart` hook declared under `extensions.com.openai` in root `plugin.json`, and ignores the `agents/` folder. Type a skill as `$pstack:<name>` in Codex. In ChatGPT Work, type `@` and pick the skill. The Codex IDE extension does not load plugins.
+- Standalone skill install. Run `npx skills add netbrah/pstack` to install skills into `.agents/skills/`, or into `~/.agents/skills/` with `-g`. Type a skill as `$<name>`. This install has no `docs/` folder and no `SessionStart` hook, so it lacks this file. The Harness section of `skills/poteto-mode/SKILL.md` holds the short form.
+
+## SessionStart hook
+
+On a plugin install, root `plugin.json` wires `extensions.com.openai.hooks` to `./hooks/codex-hooks.json`, which runs `node "${PLUGIN_ROOT}/scripts/session-start.mjs" --harness codex` on `startup|clear|compact`. The hook emits a concise `additionalContext` payload and keeps `/poteto-mode` as the single manual skill.
+
+- Work-gated read. The injected note directs you to read `<pstack>/skills/poteto-mode/SKILL.md` and `<pstack>/docs/harness/codex.md` in full before your first tool call on a task (inspecting or editing repo files, running commands, planning, reviewing, or starting an agent), skipping a file only if its full text is already in context, and to start every subagent prompt with `Read <pstack>/skills/poteto-mode/worker.md before anything else.`. Casual questions that need no tool call pay zero file reads, while read-only playbooks activate poteto-mode.
+- Trust. Hooks start `untrusted` after `codex plugin add`. All 60 skills still load and run normally while the hook is untrusted. Trust the hook once through `/hooks` in Codex CLI or **Settings > Hooks** in the desktop app, or pass `--dangerously-bypass-hook-trust` for vetted automation. Editing `scripts/session-start.mjs` invalidates trust until you re-approve the hook.
+- Subagents and resumes. Subagents fire `SubagentStart` rather than `SessionStart`, and the `startup|clear|compact` matcher plus a script guard skip `resume` and `fork` so Codex does not append duplicate developer messages. The note tells a non-worker to stay single-agent on casual prompts and to follow this adapter before spawning agents, workflows, or swarms, and tells spawned workers to follow their assigned brief.
+- Dual opt-out. To turn off automatic activation without revoking trust, set `PSTACK_DISABLE_SESSION_HOOK=1` (or `true`, case-insensitive, while `0` and `false` keep the hook active) in the environment, or create `~/.agents/pstack-session-hook-off`. Use the sentinel file for GUI apps launched from the macOS Dock or Spotlight that do not inherit shell environment variables.
+- macOS GUI `node` `PATH`. `hooks/codex-hooks.json` runs `node`. GUI apps launched from the macOS Dock or Spotlight inherit launchd's minimal `PATH`, so users whose `node` comes only from `nvm` or another shell-managed version manager need `node` on launchd's `PATH` or linked at `/usr/local/bin/node` or `/opt/homebrew/bin/node`. Otherwise the hook exits 127 and fails open silently.
 
 ## Tools
 
@@ -37,6 +47,8 @@ If your session lists other subagent tools, follow their descriptions and keep t
 
 - A pstack step that tells you to spawn, delegate, or fan out is a skill instruction that asks for subagents. Codex spawns only on such a request.
 - A subagent starts with only its message, because every pstack brief stands alone. Never fork your history into it.
+- Keep fresh subagents as the default for review independence and context hygiene. Steering a running worker (`send_message` or `interrupt_agent` in the `followup_task` set, or `send_input` with `interrupt: true` in the `send_input` set) is not a resume.
+- Reuse a finished worker (`followup_task` or `send_input`) only in the cases that `poteto-mode`'s Subagents section names (its checkout, uncommitted changes, or a running process). Never send an author its own verification.
 - Wait with a timeout of minutes. A wait that times out is not a failure. Wait again.
 - Codex limits how many subagents run at once. Your session states the limit, or `spawn_agent` fails when you reach it. For a larger fan-out, spawn up to the limit, collect, finish, then spawn the next batch. Say that the fan-out ran in batches. The user can raise the limit with `agents.max_concurrent_threads_per_session` in `~/.codex/config.toml`.
 - All subagents share your working directory, sandbox, and approvals. Give each subagent that writes its own git worktree or its own output path.
@@ -48,14 +60,14 @@ If your session lists other subagent tools, follow their descriptions and keep t
 | --- | --- |
 | `subagent_type: generalPurpose` | Omit `agent_type`. |
 | `poteto-agent`, `comment-sicko` | Codex does not load a plugin's `agents/` folder. Pass the name as `agent_type` only when `spawn_agent` lists it, which it does when the user has a custom agent of that name. Otherwise omit `agent_type`. For `poteto-agent`, start the message with `Read <pstack>/skills/poteto-mode/worker.md before anything else.`, then `Read <pstack>/skills/poteto-mode/SKILL.md in full, including its Principles section, before any work.` For `comment-sicko`, the message is the text of `<pstack>/skills/no-comments/references/comment-sicko.md`, then the scope. |
-| The `model:` line in `poteto-agent`'s file | It holds a Cursor slug, and Codex never reads that file. Pick the model with the Models table. |
+| The `model:` line in `poteto-agent`'s file | This mirror drops the `model:` line from `agents/poteto-agent.md`, and Codex never reads `agents/`. Pick the model with the Models table. |
 | `readonly: true` | Codex has no read-only subagent. A subagent has your sandbox. So say "do not edit files" in the message, and check `git status` afterward. |
 | `readonly: false` | Omit. A subagent has your tools, MCP servers, and sandbox. |
 | `environment: "cloud"` | A Codex subagent runs in your working directory. Tell the worker to make a git worktree with `git worktree add` and to work only there. Name the branch or commit that the worker checks out. |
 | `environment: "local"` | Omit. |
 | `cloud_base_branch: <b>` | Tell the worker to base its worktree on `<b>`. |
 | `run_in_background: true` | Omit. `spawn_agent` never blocks. |
-| `resume` | `send_input` or `followup_task`. See Subagent tools. poteto-mode prefers a fresh subagent, so resume only in the cases that it names. |
+| `resume` | `send_input` or `followup_task`. See Subagent tools. Keep fresh subagents as the default, reuse a finished worker only in the cases that `poteto-mode`'s Subagents section names (checkout, uncommitted changes, or a running process), and never send an author its own verification. Steering a running worker is not a resume. |
 | `file_attachments` | List the paths in the message. |
 
 ## Models
@@ -88,7 +100,7 @@ Codex loads no rules folder, so `setup-pstack` writes `~/.agents/pstack-models.m
 | Cursor | Codex |
 | --- | --- |
 | `.cursor/skills/`, `~/.cursor/skills/` | `.agents/skills/`, `~/.agents/skills/`. Codex also reads `~/.codex/skills/`. |
-| `~/.cursor/plugins/`, `.cursor-plugin/plugin.json` | `~/.codex/plugins/cache/pstack/pstack/<version>/`, which is `<pstack>` for a plugin install. Its manifest is the root `plugin.json`. |
+| `~/.cursor/plugins/`, `.cursor-plugin/plugin.json` | `~/.codex/plugins/cache/pstack/pstack/<version>/`, which is `<pstack>` for a plugin install. Its manifest is the root `plugin.json`, whose `extensions.com.openai` block supplies Codex metadata, the onboarding skill, and `hooks/codex-hooks.json`. |
 | `.cursor/rules/*.mdc`, always-applied rules | `AGENTS.md` in the repository, or `~/.codex/AGENTS.md` for every repository. Codex never reads `.mdc` files. The model rule is the exception. See Models. |
 | `https://github.com/cursor/plugins/blob/main/pstack/<path>` | `<pstack>/<path>` when that file exists. A plugin install has the whole repository. Read the local copy and never fetch it. Give the user the URL when they need a link. |
 | Transcripts in `~/.cursor/projects/<slug>/agent-transcripts/` | `~/.codex/sessions/YYYY/MM/DD/rollout-*.jsonl`. Keep only the files whose first line has `payload.cwd` equal to the workspace path. Codex can compress an older session to `rollout-*.jsonl.zst`. Read that file with `zstd -dc`. |

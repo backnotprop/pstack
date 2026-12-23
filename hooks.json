@@ -1,0 +1,11 @@
+{
+  "poteto-mode": {
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "node ./scripts/session-start.mjs --harness antigravity",
+        "timeout": 10
+      }
+    ]
+  }
+}

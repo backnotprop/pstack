@@ -39,11 +39,15 @@ npx skills add netbrah/pstack
 
 The CLI shows every skill in a list you can search. Select the skills you want, then select your agents.
 
-In Antigravity, you can also install pstack as a plugin. Then you type skills as `/pstack:<name>`:
+In Antigravity, you can also install pstack as a plugin:
 
 ```bash
 agy plugin install https://github.com/netbrah/pstack
 ```
+
+Antigravity CLI resolves plugin skills as `/pstack:<name>` (Antigravity docs also mention `/<name>`).
+
+To update, run `agy plugin install https://github.com/netbrah/pstack` again. Antigravity has no `agy plugin update` command, and reinstalling overwrites the existing install in place. A plugin install registers both bundled subagents (`poteto-agent` and `comment-sicko`) and a `SessionStart` hook (`hooks.json`) that activates poteto-mode automatically on work tasks. Interactive `/plugin` and Antigravity App prompt you to review the hook before enabling it. Set `PSTACK_DISABLE_SESSION_HOOK=1` or create `~/.agents/pstack-session-hook-off` to opt out.
 
 The [Antigravity adapter](./docs/harness/antigravity.md) maps pstack's Cursor names to Antigravity's tools, models and paths.
 
@@ -54,7 +58,7 @@ In Claude, you can also install pstack as a plugin from this repo's marketplace.
 /plugin install pstack@pstack
 ```
 
-To update, run `claude plugin marketplace update pstack`, then `claude plugin update pstack@pstack`. Claude Code installs an update only when pstack's version changes, so this mirror adds its own revision to Cursor's version, such as `0.15.51+mirror.1`.
+To update, run `claude plugin marketplace update pstack`, then `claude plugin update pstack@pstack`. Claude Code installs an update only when pstack's version changes, so this mirror adds its own revision to Cursor's version, such as `0.15.51+mirror.2`. A plugin install runs a `SessionStart` hook (`hooks/claude-hooks.json`) that activates poteto-mode automatically on new sessions, `/clear`, and compaction. Set `PSTACK_DISABLE_SESSION_HOOK=1` or create `~/.agents/pstack-session-hook-off` to opt out.
 
 In claude.ai and Cowork, add `netbrah/pstack` as a plugin marketplace from the plugins settings, then install `pstack`.
 
@@ -67,7 +71,7 @@ codex plugin marketplace add netbrah/pstack
 codex plugin add pstack@pstack
 ```
 
-To update, run `codex plugin marketplace upgrade pstack`. The ChatGPT desktop app reads the same marketplace. Restart the app, then find pstack under the `pstack` source in its Plugins Directory.
+To update, run `codex plugin marketplace upgrade pstack`. The ChatGPT desktop app reads the same marketplace. Restart the app, then find pstack under the `pstack` source in its Plugins Directory. A plugin install also ships a `SessionStart` hook (`hooks/codex-hooks.json`) that activates poteto-mode automatically after you trust it once via `/hooks` in Codex CLI or **Settings > Hooks** in the desktop app. All 60 skills still load and run normally while the hook is untrusted. Set `PSTACK_DISABLE_SESSION_HOOK=1` or create `~/.agents/pstack-session-hook-off` to opt out.
 
 The [Codex adapter](./docs/harness/codex.md) maps pstack's Cursor names to Codex's tools, models and paths. The Codex IDE extension does not load plugins, so use the `skills` CLI there.
 
@@ -103,7 +107,11 @@ Skills that spawn subagents point to the Subagents section of `poteto-mode` to p
 
 Many skills were Cursor-specific. They've been rewritten to work in any harness.
 
-Codex ignores the `disable-model-invocation: true` mark that keeps most pstack skills from running unless you call them. So each marked skill also gets an `agents/openai.yaml` that tells Codex the same thing. The skill stays out of Codex's startup prompt, and `$skill` still runs it. ([#26](https://github.com/backnotprop/pstack/issues/26))
+This mirror enables progressive disclosure (model-invocable) on 15 selected workflow, architecture, verification, and writing skills via `mirror-assets/skill-disclosure.py`, keeping the remaining 45 skills (including all 24 `principle-*` skills and `poteto-mode`) explicit-only. Codex ignores `disable-model-invocation: true`, so `mirror-assets/codex-policy.py` generates `agents/openai.yaml` for those 45 marked skills to match. Each explicit-only skill stays out of Codex's startup prompt, and `$skill` still runs it. ([#26](https://github.com/backnotprop/pstack/issues/26))
+
+Plugin installs in Antigravity (`hooks.json`), Claude Code (`hooks/claude-hooks.json`), and Codex (`hooks/codex-hooks.json`) run `scripts/session-start.mjs` on `SessionStart` to enter poteto-mode automatically before the first tool call on a task and point the agent to the active harness adapter, while keeping `/poteto-mode` as the single manual slash skill. Set `PSTACK_DISABLE_SESSION_HOOK=1` or create `~/.agents/pstack-session-hook-off` to opt out.
+
+`.antigravity-plugin/plugin.json` provides Antigravity's native manifest and logo. `agents/poteto-agent.md` drops the `model:` line completely (matching `backnotprop/pstack` commit `43ce07f`) so Antigravity loads both bundled agents (`poteto-agent` and `comment-sicko`) and passes `agy plugin validate .` with zero errors while Claude Code keeps honoring `CLAUDE_CODE_SUBAGENT_MODEL`. `setup-pstack` writes Antigravity's auto-loaded global rule `~/.gemini/config/rules/pstack-models.md` with `trigger: always_on` frontmatter without overwriting `~/.agents/pstack-models.md`.
 
 The mirror also carries two community fixes that aren't upstream yet:
 

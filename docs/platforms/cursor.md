@@ -28,7 +28,16 @@ Cursor does not install `pstack/` in Claude Code as it is. It installs a generat
 - The script fails in CI when the copy is stale.
 - A second marketplace file, `.claude-plugin/marketplace.json` at the repository root, lists that copy for Claude Code.
 
-This mirror takes another road. It installs the raw repository in each harness, and it reaches an adapter through the Harness section of poteto-mode. The two missing pieces are open options on the [Anthropic](./anthropic.md#options-not-taken) and [OpenAI](./openai.md#options-not-taken) pages: the pointer line and the check.
+This mirror takes another road. It installs the raw repository in each harness, reaches the adapter through the Harness section of poteto-mode, and ships per-harness `SessionStart` hooks in Antigravity, Claude Code, and Codex to load poteto-mode and the active adapter automatically. The two remaining pieces from Cursor's pipeline are open options on the [Anthropic](./anthropic.md#options-not-taken) and [OpenAI](./openai.md#options-not-taken) pages, namely the per-skill pointer line and the missing-term check.
+
+## Plugin hooks and why pstack omits `hooks/hooks.json`
+
+When `.cursor-plugin/plugin.json` omits `"hooks"`, Cursor auto-discovers `hooks/hooks.json` using flat camelCase `{"hooks": {"sessionStart": [{"command": "..."}]}}` with top-level snake_case `{"additional_context": "..."}` stdout (docs).
+
+- Shipping a Claude Code or Codex nested `SessionStart` file at `hooks/hooks.json` would collide with Cursor's auto-discovery (docs).
+- Shipping a Cursor flat `sessionStart` file at `hooks/hooks.json` fails Grok Build runtime parsing and Claude Code validation (ran).
+- Therefore this mirror deliberately omits `hooks/hooks.json` and leaves upstream `.cursor-plugin/plugin.json` untouched because Cursor is upstream-owned and untested on this machine.
+- Per-harness hook manifests (`hooks.json`, `hooks/claude-hooks.json`, `hooks/codex-hooks.json`), `.antigravity-plugin/plugin.json`, and `extensions.com.openai` in root `plugin.json` do not collide with Cursor, because Agent Plugins 1.0.0 ignores unknown `extensions` namespaces and does not load root `hooks.json` (docs). Dropping the `model:` line in `agents/poteto-agent.md` matches `backnotprop/pstack` commit `43ce07f` and leaves normal Cursor runs unchanged because `poteto-mode` passes an explicit model on every `Task` call.
 
 ## What only Cursor has
 
