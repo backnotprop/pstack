@@ -4,6 +4,7 @@ Each check against [`cursor/plugins/pstack`](https://github.com/cursor/plugins/t
 
 | Date | Upstream | Result |
 |---|---|---|
+| 2026-12-23 | 0.15.51 @ `aa9d1df` | Check on request. Pulled first; no new README edits on origin. No upstream change, no new issues or PRs. #25 not cut down yet; #18 still a draft; watched upstream PRs unchanged. (No check on 12-22: paused for a restart.) |
 | 2026-12-21 | 0.15.51 @ `aa9d1df` | No upstream change since the 0.15.51 sync. No new issues or PRs. #25 not cut down yet; #18 still a draft; watched upstream PRs unchanged. |
 | 2026-12-20 | 0.15.51 @ `aa9d1df` | No upstream change since the 0.15.51 sync. No new issues or PRs. #25 not cut down yet; #18 still a draft; watched upstream PRs unchanged. (Checks paused overnight for a machine restart.) |
 | 2026-12-19 | 0.15.51 @ `aa9d1df` | README, on request: Hermes Agent added to the header SVG (light and dark, new row above "+ other agents"), the header alt text, and the Install section, with the `hermes skills install` line and a link to `docs/harness/hermes.md`. `npx skills add -a hermes-agent` tested in a throwaway home (installs to `~/.hermes/skills/`). Upstream README below mirror:end unchanged. |
