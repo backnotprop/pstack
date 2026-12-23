@@ -1,0 +1,19 @@
+{
+  "name": "pstack",
+  "description": "Standalone mirror of pstack, Poteto's skills and principles for rigorous AI-assisted engineering.",
+  "owner": {
+    "name": "netbrah"
+  },
+  "plugins": [
+    {
+      "name": "pstack",
+      "description": "if you want to go fast, go deep first. pstack helps you write less, but higher quality code. rigorous agent workflows you can parallelize with confidence.",
+      "category": "development",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/netbrah/pstack.git"
+      },
+      "homepage": "https://github.com/netbrah/pstack"
+    }
+  ]
+}

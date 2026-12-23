@@ -1,6 +1,6 @@
 # Syncing this mirror
 
-This repo mirrors [`cursor/plugins/pstack`](https://github.com/cursor/plugins/tree/main/pstack) and adds its own edits: the top of `README.md`, harness-neutral rewrites in some skills, the Claude plugin manifests in `.claude-plugin/`, and the Cowork adapter `docs/harness/claude-cowork.md`.
+This repo mirrors [`cursor/plugins/pstack`](https://github.com/cursor/plugins/tree/main/pstack) and adds its own edits: the top of `README.md`, harness-neutral rewrites in some skills, the packaging files for Claude, Codex, and Grok Build, the adapters `docs/harness/claude-cowork.md` and `docs/harness/codex.md`, and the platform pages in `docs/platforms/`.
 
 Two branches keep those edits safe:
 
@@ -44,17 +44,30 @@ Never copy Cursor's files onto `main` directly. That erases the edits.
 
    Rewrite any new hits the same way as the existing edits. The Harness section in `skills/poteto-mode/SKILL.md` lists the mappings.
 
+   Cursor keeps a row in `docs/harness/claude-code.md` for every Cursor name that a skill uses. When that file gains or changes a row, change the same row in `docs/harness/codex.md`.
+
    Then give Codex the explicit-only mark. Codex ignores `disable-model-invocation: true` and reads `agents/openai.yaml` instead, so this script writes that file for each marked skill and removes the ones it wrote for skills that lost the mark:
 
    ```bash
    python3 mirror-assets/codex-policy.py
    ```
 
-4. Set `version` in `.claude-plugin/plugin.json` to the `version` in the root `plugin.json`. Claude installs an update only when that number changes. Then check both Claude manifests:
+4. Bring the mirror's packaging files in step with the root `plugin.json`:
+
+   - In `.claude-plugin/plugin.json`, set `version` to the root `version` plus a mirror revision. When the root `version` changed, the revision is `+mirror.1`, such as `0.15.52+mirror.1`. When it did not change and the sync changed other files, raise the number by one. Claude installs an update only when that string changes. Copy any other field that changed in the root manifest.
+   - When `description` changed, copy it to `longDescription` in `.codex-plugin/plugin.json`, and to the plugin entry in `.claude-plugin/marketplace.json` and in `.grok-plugin/marketplace.json`. Keep `shortDescription` a sentence of that description.
+   - When `author` changed, copy the name to `developerName` in `.codex-plugin/plugin.json`.
+
+   Then check those files, and both Claude manifests:
 
    ```bash
+   python3 mirror-assets/packaging-check.py
    npx -y @anthropic-ai/claude-code plugin validate .
    ```
+
+   Codex and Grok Build read the root `plugin.json` as the manifest, so their version needs no step.
+
+   [`docs/platforms/packaging.md`](docs/platforms/packaging.md) lists every packaging file and which harness reads it. When a change touches one of those files or an adapter, update the page for that provider in `docs/platforms/`.
 
 5. Add a row to the top of `SYNC-LOG.md` with the date, the upstream version, and the result. Add one also when nothing changed upstream.
 
@@ -63,3 +76,9 @@ Never copy Cursor's files onto `main` directly. That erases the edits.
    ```bash
    git push origin main upstream
    ```
+
+## Between syncs
+
+A pull request that is not a sync leaves the root `version` alone. Raise the number after `+mirror.` in `.claude-plugin/plugin.json` by one, unless the pull request changes only files for maintainers: `MIRROR.md`, `SYNC-LOG.md`, `mirror-assets/`, and `docs/platforms/`. Without the new number, the change waits for Cursor's next version before it reaches a Claude install. Codex and Grok Build pick up a change without it.
+
+`python3 mirror-assets/packaging-check.py` fails when the number should have changed.
