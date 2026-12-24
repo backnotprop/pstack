@@ -1,0 +1,10 @@
+{
+  "name": "pstack",
+  "version": "0.15.51+mirror.4",
+  "private": true,
+  "omp": {
+    "extensions": [
+      "./extensions/session-start.ts"
+    ]
+  }
+}

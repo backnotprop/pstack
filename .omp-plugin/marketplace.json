@@ -1,0 +1,20 @@
+{
+  "name": "pstack",
+  "owner": {
+    "name": "netbrah"
+  },
+  "metadata": {
+    "description": "Standalone mirror of pstack, Poteto's skills and principles for rigorous AI-assisted engineering."
+  },
+  "plugins": [
+    {
+      "name": "pstack",
+      "source": "./.omp-plugin/plugin",
+      "version": "0.15.51+mirror.4",
+      "description": "if you want to go fast, go deep first. pstack helps you write less, but higher quality code. rigorous agent workflows you can parallelize with confidence.",
+      "category": "development",
+      "homepage": "https://github.com/netbrah/pstack",
+      "license": "MIT"
+    }
+  ]
+}
