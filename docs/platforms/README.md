@@ -12,7 +12,7 @@ These pages are for maintainers. An agent that runs a pstack skill reads an adap
 | [Anthropic](./anthropic.md) | Claude Code, the Claude desktop app, and claude.ai. |
 | [OpenAI](./openai.md) | Codex and ChatGPT, with every Codex-native option, taken or not. |
 | [Google](./google.md) | Antigravity. |
-| [xAI](./xai.md) | Grok Build. A marketplace file, and no adapter yet. The first probe and the plan. |
+| [xAI](./xai.md) | Grok Build. Marketplace file, adapter, probes, and open checks. |
 
 Pi and OpenCode have no page. They take the `skills` CLI channel only, and their mappings sit in the Harness section of [`skills/poteto-mode/SKILL.md`](../../skills/poteto-mode/SKILL.md).
 
@@ -71,8 +71,8 @@ Each cell has its basis on the provider's page.
 | `SessionStart` hook | None (`hooks/hooks.json` omitted) | `hooks/claude-hooks.json` | `hooks/codex-hooks.json` | `hooks.json` | None (passive event, stdout ignored) |
 | A skill is typed as | `/name` | `/pstack:name` | `$pstack:name` | `/pstack:name` (CLI `ran`; docs also mention `/name`) | `/name` |
 | Explicit-only skills | Frontmatter | Frontmatter | `agents/openai.yaml` | Frontmatter | Frontmatter |
-| Adapter | Not needed | `claude-code.md`, `claude-cowork.md` | `codex.md` | `antigravity.md` | None yet |
-| State | Native | Validates (`--strict`), installs, live CLI turns verified (via shim). | Installs, hook loads, live CLI turns verified (via shim). | Validates (0 errors), installs, live CLI turns verified (`agy -p`). | Validates, installs, loads. No adapter. `SessionStart` is passive. |
+| Adapter | Not needed | `claude-code.md`, `claude-cowork.md` | `codex.md` | `antigravity.md` | `grok-build.md` |
+| State | Native | Validates (`--strict`), installs, live CLI turns verified (via shim). | Installs, hook loads, live CLI turns verified (via shim). | Validates (0 errors), installs, live CLI turns verified (`agy -p`). | Validates, installs, loads, adapter shipped. `SessionStart` is passive. |
 
 ## Official sources at a glance
 
@@ -88,7 +88,7 @@ This is the short form. Each provider page ends with its full Sources table, whi
 
 ## The same instruction in each harness
 
-pstack skills speak in Cursor's names. This table shows a few of them, to make the pattern visible. The adapters hold the full mapping and are the source for it. The Grok Build column comes from its user guide and its source, because no adapter exists yet.
+pstack skills speak in Cursor's names. This table shows a few of them, to make the pattern visible. The adapters hold the full mapping and are the source for it.
 
 | A skill says | Claude Code | Codex | Antigravity | Grok Build |
 | --- | --- | --- | --- | --- |
@@ -103,7 +103,7 @@ pstack skills speak in Cursor's names. This table shows a few of them, to make t
 
 ## Open across providers
 
-- No check guards the adapters. Cursor's generator fails its build when a skill uses a Cursor name that its Claude Code adapter lacks. The same check passed by hand on `codex.md` and `antigravity.md`. It is not in this repository.
+- No check guards the adapters. Cursor's generator fails its build when a skill uses a Cursor name that its Claude Code adapter lacks. The same check passed by hand on `codex.md`, `antigravity.md`, and `grok-build.md`. It is not in this repository.
 - Plugin installs in Antigravity, Claude Code, and Codex now load poteto-mode and the active adapter automatically via `SessionStart` hooks. Standalone `skills` CLI installs and Grok Build still reach an adapter only through poteto-mode or direct file reads. Cursor's generated Claude Code tree adds a pointer line to every skill that uses Cursor names. This mirror ships the skills as they are.
 - Five mirror files repeat the plugin's name and four repeat its description, alongside `extensions.com.openai.interface` in root `plugin.json`: `.claude-plugin/marketplace.json`, `.agents/plugins/marketplace.json`, `.grok-plugin/marketplace.json`, `.claude-plugin/plugin.json`, and `.antigravity-plugin/plugin.json`. A sync keeps them in step by hand, and so does the mirror revision in `.claude-plugin/plugin.json`. `mirror-assets/packaging-check.py` and `mirror-assets/test-session-start.mjs` verify those invariants, but nothing runs them automatically because the repository has no CI.
 - Live headless CLI turns ran in Antigravity (`agy -p`, signed in on `gemini-4-neon-high`) and in Claude Code (`claude -p`) and Codex (`codex exec`) through the local `grok-4.7` shims (`ran`). Live turns in Grok Build, first-party signed-in Claude Code and Codex accounts, and all desktop apps and web surfaces remain untested.

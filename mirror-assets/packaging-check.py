@@ -24,7 +24,7 @@ SESSION_SCRIPT = "scripts/session-start.mjs"
 DISCLOSURE_SCRIPT = "mirror-assets/skill-disclosure.py"
 AGENTS = ("agents/poteto-agent.md", "agents/comment-sicko.md")
 MATCHER = "startup|clear|compact"
-FORBIDDEN_PATHS = (CODEX_LEGACY, ".codex-plugin", "hooks/hooks.json", "bin")
+FORBIDDEN_PATHS = (CODEX_LEGACY, ".codex-plugin", "hooks/hooks.json", "bin", "rules")
 MARKETPLACES = (".claude-plugin/marketplace.json", CODEX_MARKETPLACE, ".grok-plugin/marketplace.json")
 MAINTAINER_ONLY = ("MIRROR.md", "SYNC-LOG.md", "mirror-assets/", "docs/platforms/")
 

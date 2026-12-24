@@ -10,7 +10,8 @@ Write pstack's model settings, one model per role:
 - **Cursor:** `~/.cursor/rules/pstack-models.mdc`, an always-applied rule.
 - **Claude Code:** `~/.claude/rules/pstack-models.md`. Claude Code loads every file in `~/.claude/rules/` into each new session.
 - **Antigravity:** `~/.gemini/config/rules/pstack-models.md`, auto-loaded with `trigger: always_on` frontmatter (fall back to reading `~/.agents/pstack-models.md` if no `pstack-models` rule is loaded, and never overwrite `~/.agents/pstack-models.md` from Antigravity).
-- **Every other harness** (Codex, Pi, OpenCode, Grok Build, and others): `~/.agents/pstack-models.md`. These harnesses don't load it on their own, so pstack skills read this file when they pick a model.
+- **Grok Build:** `~/.grok/rules/pstack-models.md` (plain Markdown, no frontmatter). Grok Build loads every `*.md` file in `~/.grok/rules/` into every session (fall back to reading `~/.agents/pstack-models.md` if missing, and never overwrite `~/.agents/pstack-models.md` from Grok Build).
+- **Every other harness** (Codex, Pi, OpenCode, and others): `~/.agents/pstack-models.md`. These harnesses don't load it on their own, so pstack skills read this file when they pick a model.
 
 "The settings file" below means the file for your harness. In Claude Code, if that file is missing, read `~/.agents/pstack-models.md` instead, where older versions of this skill wrote it. On a plugin install, also check `../../docs/harness/<harness>.md` (its setup-pstack section) when present for harness-specific model detection and defaults.
 
@@ -18,7 +19,7 @@ Write pstack's model settings, one model per role:
 
 ### 1. Detect available models
 
-Enumerate the model slugs you can pass to a subagent in this session (Cursor `Task`, Claude Code `Agent`, OpenCode `task`, Codex `spawn_agent`, Antigravity `invoke_subagent`). That is the dependable source. If your harness also has a command that lists the user's models, prefer it for completeness (for example `opencode models`, `pi --list-models`, or `swarm` `action: "models"` and `agy models` in Antigravity for cross-vendor panel and swarm seats). If you cannot detect any, ask the user to paste the slugs they have access to. Never write a real slug you have not confirmed is available. The aliases `inherit-parent` and `auto` are always valid even though they are not detected slugs. Harnesses with separate model and effort fields (such as Claude Code and Codex) write `<model> <effort>`, while effort-less tier harnesses (such as Antigravity `pro`, `flash`, `flash_lite` for `invoke_subagent` roles) write bare tiers unscaled by budget.
+Enumerate the model slugs you can pass to a subagent in this session (Cursor `Task`, Claude Code `Agent`, OpenCode `task`, Codex `spawn_agent`, Antigravity `invoke_subagent`, Grok Build `spawn_subagent`). That is the dependable source. If your harness also has a command that lists the user's models, prefer it for completeness (for example `opencode models`, `pi --list-models`, `grok models`, or `swarm` `action: "models"` and `agy models` in Antigravity for cross-vendor panel and swarm seats). If you cannot detect any, ask the user to paste the slugs they have access to. Never write a real slug you have not confirmed is available. The aliases `inherit-parent` and `auto` are always valid even though they are not detected slugs. Harnesses with separate model and effort fields (such as Claude Code and Codex) write `<model> <effort>`, while effort-less tier harnesses (such as Antigravity `pro`, `flash`, `flash_lite` for `invoke_subagent` roles) write bare tiers unscaled by budget.
 
 ### 2. Load current state
 
@@ -30,13 +31,13 @@ A settings file without the `# defaults: 3` line comes from an older setup. That
 
 - An `arena cross-judge pool` list of exactly one `claude-fable-*` entry, one `claude-opus-*` entry, and one `gemini-*` entry, in any order, takes the role's step 5 list. Fable and Opus are one vendor, so the Fable entry could judge only where the Opus entry also could.
 - A `# budget: unlimited` line becomes `large`, because no role runs above `xhigh`.
-- If the settings file has no `# defaults: 2` line either, an old slug is one that matches `grok-*`. An old slug in `feature, refactoring`, `bug-fix`, `perf-issue`, `hillclimb`, or `swarm workers` takes the role's step 5 default. In a panel role (`arena runners`, `arena cross-judge pool`, `interrogate reviewers`), a list of exactly one `claude-opus-*` entry and one old slug, in either order, takes the role's step 5 list. In any other list, each old slug becomes `claude-opus-5-5-high-fast`.
+- If the settings file has no `# defaults: 2` line either, an old slug is one that matches `grok-*` (outside Grok Build, where native models start with `grok-`). An old slug in `feature, refactoring`, `bug-fix`, `perf-issue`, `hillclimb`, or `swarm workers` takes the role's step 5 default. In a panel role (`arena runners`, `arena cross-judge pool`, `interrogate reviewers`), a list of exactly one `claude-opus-*` entry and one old slug, in either order, takes the role's step 5 list. In any other list, each old slug becomes `claude-opus-5-5-high-fast`.
 
 Every other value is the user's choice and stays, including an old slug in any other role and every `inherit-parent` or `auto` value. Tell the user which values you replaced.
 
 ### 3. Budget, map, and confirm
 
-**(a) Ask for a budget.** Prefer your structured-question tool (`AskQuestion` in Cursor, `AskUserQuestion` in Claude Code, `question` in OpenCode) over free text. Offer these three options with these exact labels, and name the current budget when the rule records one. With no rule, say that `large` matches the skill defaults.
+**(a) Ask for a budget.** Prefer your structured-question tool (`AskQuestion` in Cursor, `AskUserQuestion` in Claude Code, `question` in OpenCode, `ask_user_question` in Grok Build) over free text. Offer these three options with these exact labels, and name the current budget when the rule records one. With no rule, say that `large` matches the skill defaults.
 
 - `large — xhigh reasoning`
 - `medium — high reasoning`
@@ -52,7 +53,7 @@ Every real slug written must be in the detected set and at `xhigh` or below. `in
 
 ### 5. Write the rule
 
-Write the settings file with the `# defaults: 3` line, a `# budget` line with the chosen label and the effort that label names, and one line per role, using the same labels poteto-mode uses. In Cursor, include the frontmatter below with `alwaysApply: true`. In Antigravity, include the Antigravity YAML frontmatter below (`trigger: always_on` and `description: pstack per-role model choices (overrides skill defaults)`, without `alwaysApply`) in `~/.gemini/config/rules/pstack-models.md` so Antigravity does not ignore the rule file, and never overwrite `~/.agents/pstack-models.md`. In other harnesses, write the settings file without the frontmatter (start at the first `#` line). Overwrite the whole file so re-runs stay idempotent.
+Write the settings file with the `# defaults: 3` line, a `# budget` line with the chosen label and the effort that label names, and one line per role, using the same labels poteto-mode uses. In Cursor, include the frontmatter below with `alwaysApply: true`. In Antigravity, include the Antigravity YAML frontmatter below (`trigger: always_on` and `description: pstack per-role model choices (overrides skill defaults)`, without `alwaysApply`) in `~/.gemini/config/rules/pstack-models.md` so Antigravity does not ignore the rule file, and never overwrite `~/.agents/pstack-models.md`. In Grok Build, write `~/.grok/rules/pstack-models.md` without frontmatter and never overwrite `~/.agents/pstack-models.md` (if a sandbox profile refuses the write, print the file for the user to save). In other harnesses, write the settings file without the frontmatter (start at the first `#` line). Overwrite the whole file so re-runs stay idempotent.
 
 Antigravity frontmatter:
 
@@ -87,7 +88,7 @@ interrogate reviewers: claude-fable-5-2-high, claude-opus-5-5-high-fast, gemini-
 
 ### 6. Confirm
 
-Tell the user which file was written. In Cursor, Claude Code, and Antigravity, it applies to new sessions. Antigravity CLI auto-loads global rules, while Antigravity App and IDE auto-loading is untested. In other harnesses, pstack skills read `~/.agents/pstack-models.md` when they pick a model. Re-running this skill updates it.
+Tell the user which file was written. In Cursor, Claude Code, Antigravity, and Grok Build, it applies to new sessions. Antigravity CLI auto-loads global rules, while Antigravity App and IDE auto-loading is untested. In other harnesses, pstack skills read `~/.agents/pstack-models.md` when they pick a model. Re-running this skill updates it.
 
 ### 7. Offer a verification skill (optional)
 

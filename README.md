@@ -5,7 +5,7 @@
   <a href="https://github.com/cursor/plugins/tree/main/pstack">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="mirror-assets/header-dark.svg">
-      <img src="mirror-assets/header-light.svg" width="100%" alt="cursor/plugins/pstack is kept in sync with this mirror, netbrah/pstack. npx skills add netbrah/pstack installs it into Claude Code, Codex, Pi, Cursor, OpenCode, Antigravity, and other agents.">
+      <img src="mirror-assets/header-light.svg" width="100%" alt="cursor/plugins/pstack is kept in sync with this mirror, netbrah/pstack. npx skills add netbrah/pstack installs it into Claude Code, Codex, Pi, Cursor, OpenCode, Antigravity, Grok Build, and other agents.">
     </picture>
   </a>
 </p>
@@ -31,7 +31,7 @@
 
 ## Install
 
-pstack is a folder of plain [Agent Skills](https://agentskills.io) (`skills/<name>/SKILL.md`). You don't need [Cursor](https://github.com/cursor/plugins/tree/main/pstack). The [`skills` CLI](https://skills.sh) installs them into Claude Code, Codex, Pi, Cursor, OpenCode, Antigravity, and other agents:
+pstack is a folder of plain [Agent Skills](https://agentskills.io) (`skills/<name>/SKILL.md`). You don't need [Cursor](https://github.com/cursor/plugins/tree/main/pstack). The [`skills` CLI](https://skills.sh) installs them into Claude Code, Codex, Pi, Cursor, OpenCode, Antigravity, Grok Build, and other agents:
 
 ```bash
 npx skills add netbrah/pstack
@@ -75,6 +75,17 @@ To update, run `codex plugin marketplace upgrade pstack`. The ChatGPT desktop ap
 
 The [Codex adapter](./docs/harness/codex.md) maps pstack's Cursor names to Codex's tools, models and paths. The Codex IDE extension does not load plugins, so use the `skills` CLI there.
 
+In Grok Build, you can also install pstack as a plugin from this repo's marketplace (or directly with `grok plugin install netbrah/pstack --trust`). Then you type skills as `/<name>`, or `/pstack:<name>` when ambiguous:
+
+```bash
+grok plugin marketplace add netbrah/pstack
+grok plugin install pstack --trust
+```
+
+To update, run `grok plugin update pstack`. A plugin install loads all 60 skills (honoring `disable-model-invocation: true` natively) and registers both bundled subagents (`pstack:poteto-agent` and `pstack:comment-sicko`). Grok Build's `SessionStart` hook is passive and cannot inject model context, so pstack ships no Grok Build hook; type `/poteto-mode` to activate poteto-mode in a session.
+
+The [Grok Build adapter](./docs/harness/grok-build.md) maps pstack's Cursor names to Grok Build's tools, rules, workflows (Rhai and JS), models, and paths.
+
 The [platform support blueprint](./docs/platforms/README.md) maps every provider, surface and packaging file that this mirror deals with, what was tested, and what is still open.
 
 ## Skills
@@ -111,7 +122,7 @@ This mirror enables progressive disclosure (model-invocable) on 15 selected work
 
 Plugin installs in Antigravity (`hooks.json`), Claude Code (`hooks/claude-hooks.json`), and Codex (`hooks/codex-hooks.json`) run `scripts/session-start.mjs` on `SessionStart` to enter poteto-mode automatically before the first tool call on a task and point the agent to the active harness adapter, while keeping `/poteto-mode` as the single manual slash skill. Set `PSTACK_DISABLE_SESSION_HOOK=1` or create `~/.agents/pstack-session-hook-off` to opt out.
 
-`.antigravity-plugin/plugin.json` provides Antigravity's native manifest and logo. `agents/poteto-agent.md` drops the `model:` line completely (matching `backnotprop/pstack` commit `43ce07f`) so Antigravity loads both bundled agents (`poteto-agent` and `comment-sicko`) and passes `agy plugin validate .` with zero errors while Claude Code keeps honoring `CLAUDE_CODE_SUBAGENT_MODEL`. `setup-pstack` writes Antigravity's auto-loaded global rule `~/.gemini/config/rules/pstack-models.md` with `trigger: always_on` frontmatter without overwriting `~/.agents/pstack-models.md`.
+`.antigravity-plugin/plugin.json` provides Antigravity's native manifest and logo. `agents/poteto-agent.md` drops the `model:` line completely (matching `backnotprop/pstack` commit `43ce07f`) so Antigravity loads both bundled agents (`poteto-agent` and `comment-sicko`) and passes `agy plugin validate .` with zero errors while Claude Code keeps honoring `CLAUDE_CODE_SUBAGENT_MODEL`. `setup-pstack` writes Antigravity's auto-loaded global rule `~/.gemini/config/rules/pstack-models.md` with `trigger: always_on` frontmatter and Grok Build's auto-loaded global rule `~/.grok/rules/pstack-models.md` without frontmatter, without overwriting `~/.agents/pstack-models.md`.
 
 The mirror also carries two community fixes that aren't upstream yet:
 
