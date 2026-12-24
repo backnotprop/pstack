@@ -1,6 +1,6 @@
 # Syncing this mirror
 
-This repo mirrors [`cursor/plugins/pstack`](https://github.com/cursor/plugins/tree/main/pstack) and adds its own edits: the top of `README.md`, harness-neutral rewrites in some skills (including `skills/setup-pstack/SKILL.md` and `skills/poteto-mode/SKILL.md`), the dropped `model:` line in `agents/poteto-agent.md`, `extensions.com.openai` in root `plugin.json`, packaging files for Antigravity, Claude, Codex, and Grok Build, the `SessionStart` hooks (`hooks.json`, `hooks/claude-hooks.json`, `hooks/codex-hooks.json`, and `scripts/session-start.mjs`), the adapters `docs/harness/antigravity.md`, `docs/harness/claude-cowork.md`, and `docs/harness/codex.md`, and the platform pages in `docs/platforms/`.
+This repo mirrors [`cursor/plugins/pstack`](https://github.com/cursor/plugins/tree/main/pstack) and adds its own edits: the top of `README.md`, harness-neutral rewrites in some skills (including `skills/setup-pstack/SKILL.md` and `skills/poteto-mode/SKILL.md`), the dropped `model:` line in `agents/poteto-agent.md`, `extensions.com.openai` in root `plugin.json`, packaging files for Antigravity, Claude, Codex, and Grok Build, the `SessionStart` hooks (`hooks.json`, `hooks/claude-hooks.json`, `hooks/codex-hooks.json`, and `scripts/session-start.mjs`), the adapters `docs/harness/antigravity.md`, `docs/harness/claude-cowork.md`, `docs/harness/codex.md`, and `docs/harness/grok-build.md`, and the platform pages in `docs/platforms/`.
 
 Two branches keep those edits safe:
 
@@ -35,9 +35,9 @@ Never copy Cursor's files onto `main` directly. That erases the edits.
 
    - In `plugin.json`, keep `extensions.com.openai` (Codex `interface`, `onboardingSkill`, and `"hooks": "./hooks/codex-hooks.json"`).
    - In `agents/poteto-agent.md`, keep the `model:` line omitted completely (matching `backnotprop/pstack` commit `43ce07f`), so Antigravity loads `poteto-agent` cleanly and Claude Code preserves `CLAUDE_CODE_SUBAGENT_MODEL`. Neither `agents/poteto-agent.md` nor `agents/comment-sicko.md` may carry a `model:` key.
-   - In `skills/setup-pstack/SKILL.md`, keep Antigravity's `~/.gemini/config/rules/pstack-models.md` entry, the plugin `../../docs/harness/<harness>.md` pointer, the two inline lines in steps 1 and 3(b) covering `<model> <effort>` and effort-less tiers, Antigravity's required `trigger: always_on` YAML frontmatter in step 5, and Antigravity in step 6 so both plugin and standalone `npx skills add` installs work.
-   - In `skills/poteto-mode/SKILL.md`, keep Antigravity's `~/.gemini/config/rules/pstack-models.md` (with `~/.agents/pstack-models.md` fallback) in both Subagents and Harness (`Model settings`), the Antigravity IDE transcript path (`~/.gemini/antigravity-ide`), and the `../../docs/harness/antigravity.md` pointer. Do not add `SessionStart` hook prose to `skills/poteto-mode/SKILL.md`.
-   - In `skills/swarm/SKILL.md`, `skills/arena/SKILL.md`, and `skills/interrogate/SKILL.md`, keep Antigravity's `~/.gemini/config/rules/pstack-models.md` path and the `../../docs/harness/<harness>.md` pointers.
+   - In `skills/setup-pstack/SKILL.md`, keep Antigravity's `~/.gemini/config/rules/pstack-models.md` entry, Grok Build's `~/.grok/rules/pstack-models.md` entry (plain Markdown, no frontmatter, no `grok-*` replacement inside Grok Build), the plugin `../../docs/harness/<harness>.md` pointer, the two inline lines in steps 1 and 3(b) covering `<model> <effort>` and effort-less tiers, Antigravity's required `trigger: always_on` YAML frontmatter in step 5, and Antigravity and Grok Build in step 6 so both plugin and standalone `npx skills add` installs work.
+   - In `skills/poteto-mode/SKILL.md`, keep Antigravity's `~/.gemini/config/rules/pstack-models.md` and Grok Build's `~/.grok/rules/pstack-models.md` (with `~/.agents/pstack-models.md` fallback) in both Subagents and Harness (`Model settings`), the Antigravity IDE transcript path (`~/.gemini/antigravity-ide`), the Grok Build transcript path (`~/.grok/sessions/<encoded-cwd>/<session-id>/`), and the `../../docs/harness/antigravity.md` and `../../docs/harness/grok-build.md` pointers. Do not add `SessionStart` hook prose to `skills/poteto-mode/SKILL.md`.
+   - In `skills/swarm/SKILL.md`, `skills/arena/SKILL.md`, and `skills/interrogate/SKILL.md`, keep Antigravity's `~/.gemini/config/rules/pstack-models.md` path, Grok Build's `~/.grok/rules/pstack-models.md` path, and the `../../docs/harness/<harness>.md` pointers.
    - In `docs/harness/claude-code.md`, keep the updated `poteto-agent` `model:` row reflecting that `agents/poteto-agent.md` omits `model:`.
    - Keep the community fixes listed under "What this mirror changes" in `README.md`, unless Cursor has shipped the same fix. Then take Cursor's version and drop the fix from that list.
 
@@ -57,7 +57,7 @@ Never copy Cursor's files onto `main` directly. That erases the edits.
 
    Rewrite any new hits the same way as the existing edits. The Harness section in `skills/poteto-mode/SKILL.md` lists the mappings.
 
-   Cursor keeps a row in `docs/harness/claude-code.md` for every Cursor name that a skill uses. When that file gains or changes a row, change the same row in `docs/harness/codex.md` and `docs/harness/antigravity.md`.
+   Cursor keeps a row in `docs/harness/claude-code.md` for every Cursor name that a skill uses. When that file gains or changes a row, change the same row in `docs/harness/codex.md`, `docs/harness/antigravity.md`, and `docs/harness/grok-build.md`.
 
    Then re-apply the mirror's skill disclosure policy and give Codex the matching explicit-only marks. Codex ignores `disable-model-invocation: true` and reads `agents/openai.yaml` instead, so run `skill-disclosure.py` first, then `codex-policy.py`:
 
@@ -72,7 +72,7 @@ Never copy Cursor's files onto `main` directly. That erases the edits.
    - In `.antigravity-plugin/plugin.json`, keep `name`, `version`, `description`, `author`, `license`, and `keywords` equal to root `plugin.json` while keeping `$schema`, `displayName`, `homepage`, `repository`, and `logo`.
    - When `description` changed, copy it to `extensions.com.openai.interface.longDescription` in root `plugin.json`, and to the plugin entry in `.claude-plugin/marketplace.json` and `.grok-plugin/marketplace.json`. Keep `extensions.com.openai.interface.shortDescription` a sentence of that description.
    - When `author` changed, copy the name to `extensions.com.openai.interface.developerName` in root `plugin.json`.
-   - Never add `hooks/hooks.json` (collides across Cursor, Grok Build, Claude Code, and Antigravity), top-level `bin/` (rejected by Cowork and claude.ai), or `.codex-plugin/plugin.json` (ignored by Codex once `extensions.com.openai` exists in root `plugin.json`). Keep `hooks/codex-hooks.json` free of `statusMessage` and keep `scripts/session-start.mjs` executable (`0755`).
+   - Never add `hooks/hooks.json` (collides across Cursor, Grok Build, Claude Code, and Antigravity), top-level `rules/` (ignored by Grok Build plugins and auto-loaded by Antigravity), top-level `bin/` (rejected by Cowork and claude.ai), or `.codex-plugin/plugin.json` (ignored by Codex once `extensions.com.openai` exists in root `plugin.json`). Keep `hooks/codex-hooks.json` free of `statusMessage` and keep `scripts/session-start.mjs` executable (`0755`).
    - Keep `model:` absent from `agents/poteto-agent.md` (and `agents/comment-sicko.md`). Upstream text in `skills/poteto-mode/SKILL.md` ("because `poteto-agent` defaults to Opus 5.5") is known harmless drift after dropping `model:`; do not re-add a `model:` line to match that sentence.
 
    Then run the packaging checks, hook unit tests, and CLI validators:

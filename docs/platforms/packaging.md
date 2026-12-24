@@ -2,7 +2,7 @@
 
 What pstack ships for installs, which harness reads each file, and how the pieces stay consistent. Read [the blueprint](./README.md) first for the words.
 
-Checked on 2026-12-22 with Antigravity CLI (`agy`) 1.6.2, Claude Code 2.1.355, Codex CLI 0.175.0 (building on earlier 2026-12-12 checks on Codex CLI 0.177.1 and `skills` CLI 1.10.1), and Grok Build 2.0.21 (`public 1.0.112`). The validation, install, and hook-load checks used throwaway home directories.
+Checked on 2026-12-23 with Antigravity CLI (`agy`) 1.6.2, Claude Code 2.1.355, Codex CLI 0.175.0 (building on earlier 2026-12-12 checks on Codex CLI 0.177.1 and `skills` CLI 1.10.1), and Grok Build 2.0.21 (`public 1.0.112`). The validation, install, and hook-load checks used throwaway home directories.
 
 ## Shared formats
 
@@ -34,7 +34,7 @@ So two parts of pstack are portable, the root `plugin.json` and `skills/`. Every
 | `plugin.json` | Upstream, with mirror extension | Codex (ran). Grok Build (ran). Ignored by Antigravity because `.antigravity-plugin/plugin.json` wins (ran). Ignored by Claude Code (ran). | The portable manifest: name, version, description, plus `extensions.com.openai` carrying Codex `interface`, `onboardingSkill`, and `"hooks": "./hooks/codex-hooks.json"`. |
 | `.cursor-plugin/plugin.json` | Upstream | Cursor (docs). A last fallback for Codex (source) and Grok Build (ran). | Cursor's manifest. It also names `skills/`, `agents/`, the logo, and a category. |
 | `.antigravity-plugin/plugin.json` | Mirror | Antigravity (ran). Ignored by Claude Code, Codex, and Grok Build (ran). | Antigravity's native v1 manifest (`displayName`, `logo: "assets/logo.png"`, matching metadata). Takes precedence over root `plugin.json` (`agentPluginsSpec: false`, clears `no logo` note). |
-| `.claude-plugin/plugin.json` | Mirror | Claude Code (ran). A fallback for Codex (source) and Grok Build (ran). | Claude's manifest. A copy of the root manifest (minus `extensions`), with a mirror revision (`0.15.51+mirror.2`) and `"hooks": "./hooks/claude-hooks.json"`. |
+| `.claude-plugin/plugin.json` | Mirror | Claude Code (ran). A fallback for Codex (source) and Grok Build (ran). | Claude's manifest. A copy of the root manifest (minus `extensions`), with a mirror revision (`0.15.51+mirror.3`) and `"hooks": "./hooks/claude-hooks.json"`. |
 | `.claude-plugin/marketplace.json` | Mirror | Claude Code (ran). A fallback for Codex (source) and Grok Build (docs). | Claude's marketplace `pstack`, with one plugin `pstack` at `./`. |
 | `.agents/plugins/marketplace.json` | Mirror | Codex (ran). Ignored cleanly by Antigravity (ran). | Codex's marketplace `pstack`: a title, a policy, a category, and the same plugin at `./`. |
 | `.grok-plugin/marketplace.json` | Mirror | Grok Build (ran). | Grok Build's marketplace `pstack`, with the same plugin by URL. |
@@ -48,11 +48,11 @@ So two parts of pstack are portable, the root `plugin.json` and `skills/`. Every
 | `agents/poteto-agent.md`, `agents/comment-sicko.md` | Upstream, with mirror fix | Cursor (docs). Claude Code (ran). Grok Build (ran). Antigravity loads both agents (`agents: 2`) now that this mirror drops the `model:` line from `agents/poteto-agent.md` (matching `backnotprop/pstack` commit `43ce07f` and preserving `CLAUDE_CODE_SUBAGENT_MODEL` in Claude Code) (ran, docs). Codex ignores both (ran). | Subagent definitions, neither carrying a `model:` key. |
 | `skills/no-comments/references/comment-sicko.md` | Mirror, a copy | Any harness that does not register the subagent. | The same prompt, where a standalone install can reach it. |
 | `docs/harness/claude-code.md` | Upstream | Agents in Claude Code. | Cursor's adapter. |
-| `docs/harness/claude-cowork.md`, `codex.md`, `antigravity.md` | Mirror | Agents in that harness. | This mirror's adapters. |
+| `docs/harness/claude-cowork.md`, `codex.md`, `antigravity.md`, `grok-build.md` | Mirror | Agents in that harness. | This mirror's adapters. |
 | `automations/` | Upstream | Cursor only. | Cursor Automations. |
 | `assets/logo.png` | Upstream | Cursor's manifest (docs). Antigravity's `.antigravity-plugin/plugin.json` (ran). Codex's `extensions.com.openai.interface` in root `plugin.json` (ran). | The plugin logo. |
 | `docs/platforms/` | Mirror | Maintainers. | These pages. |
-| `mirror-assets/packaging-check.py` | Mirror | Maintainers. | Validates all manifests (including `.antigravity-plugin/plugin.json` and `extensions.com.openai.interface`), hook manifest shapes, executable bit `0755` on `scripts/session-start.mjs`, forbidden paths (`hooks/hooks.json`, `bin/`, `.codex-plugin/plugin.json`), absent `model:` frontmatter key on both `agents/*.md`, and untracked-file-aware Claude mirror revision checks. |
+| `mirror-assets/packaging-check.py` | Mirror | Maintainers. | Validates all manifests (including `.antigravity-plugin/plugin.json` and `extensions.com.openai.interface`), hook manifest shapes, executable bit `0755` on `scripts/session-start.mjs`, forbidden paths (`hooks/hooks.json`, `bin/`, `rules/`, `.codex-plugin/plugin.json`), absent `model:` frontmatter key on both `agents/*.md`, and untracked-file-aware Claude mirror revision checks. |
 | `mirror-assets/test-session-start.mjs` | Mirror | Maintainers. | Unit tests (`node --test`) verifying `scripts/session-start.mjs` across Antigravity, Claude Code, and Codex, including 130-character spaced paths, strict fail-open stdin, env and sentinel opt-outs, and delegate, `resume`, and `fork` guards. |
 
 ## Which manifest each harness reads
@@ -139,7 +139,7 @@ Keep these three values fixed. Every install command and every user's configurat
 | --- | --- | --- |
 | Plugin name `pstack` | `name` in each manifest and in the marketplace entry. | Every harness. Anthropic calls the name an immutable slug, because a rename breaks installs (docs). OpenAI uses it as the plugin identifier and the skill namespace (docs). |
 | Marketplace name `pstack` | `name` in each of the three marketplace files. | The plugin id `pstack@pstack` in Claude Code and Codex. A Codex install kept that id when it moved from the Claude file to the native file (ran). |
-| Version | `version` in the root `plugin.json`, which Cursor bumps. | Codex and Grok Build read it there (ran). Antigravity reads `.antigravity-plugin/plugin.json`, which mirrors the root version (ran). Claude Code reads `.claude-plugin/plugin.json` (ran), which holds the same version plus a mirror revision, currently `0.15.51+mirror.2`. |
+| Version | `version` in the root `plugin.json`, which Cursor bumps. | Codex and Grok Build read it there (ran). Antigravity reads `.antigravity-plugin/plugin.json`, which mirrors the root version (ran). Claude Code reads `.claude-plugin/plugin.json` (ran), which holds the same version plus a mirror revision, currently `0.15.51+mirror.3`. |
 
 The skill prefix follows from the plugin name: `/pstack:<name>` in Claude Code, `$pstack:<name>` in Codex, and `/<name>` (or `/pstack:<name>` when ambiguous) in Grok Build (docs). Antigravity documentation lists both `/pstack:<name>` and `/<name>` (docs).
 
@@ -163,7 +163,7 @@ Antigravity, Claude Code, Codex, and Grok Build each copy the whole repository, 
 | Codex | `codex plugin marketplace upgrade pstack`. It refreshed the installed files between two commits with the same `version`. The same command moved an install to the native marketplace file. | ran |
 | Grok Build | `grok plugin update pstack`. Plugins also update at session start unless a policy turns that off. | docs |
 
-Cursor sets the version. So a change that only this mirror makes, such as a new adapter or hook, reaches Antigravity and Codex installs without a version bump. Without help, the same change would wait for Cursor's next version before it reached a Claude Code install. The mirror revision closes that gap. `.claude-plugin/plugin.json` holds the root version plus `+mirror.<n>`, currently `0.15.51+mirror.2`. [`MIRROR.md`](../../MIRROR.md) says when to raise `n`, and `mirror-assets/packaging-check.py` fails when a change did not. A Claude Code install at `0.15.51` updated to `0.15.51+mirror.1` (ran).
+Cursor sets the version. So a change that only this mirror makes, such as a new adapter or hook, reaches Antigravity and Codex installs without a version bump. Without help, the same change would wait for Cursor's next version before it reached a Claude Code install. The mirror revision closes that gap. `.claude-plugin/plugin.json` holds the root version plus `+mirror.<n>`, currently `0.15.51+mirror.3`. [`MIRROR.md`](../../MIRROR.md) says when to raise `n`, and `mirror-assets/packaging-check.py` fails when a change did not. A Claude Code install at `0.15.51` updated to `0.15.51+mirror.1` (ran).
 
 Claude Code updates when the two strings differ. It updated to a lower version too (ran). It names the cache folder `0.15.51-mirror.1` (ran).
 
