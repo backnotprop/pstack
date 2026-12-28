@@ -4,6 +4,7 @@ Each check against [`cursor/plugins/pstack`](https://github.com/cursor/plugins/t
 
 | Date | Upstream | Result |
 |---|---|---|
+| 2026-12-28 | 0.15.51 @ `aa9d1df` | Check on request. Pulled first; no new README edits on origin. No upstream change, no new issues or PRs here. cursor/plugins#1194 was closed unmerged by its author on 12-25; cursor/plugins#1193 is still open and upstream still lacks the fix, so our #24 watch-pr patch stays. New upstream reports noted, nothing changed for them: cursor/plugins#1605 (worktree-audit.sh path matching) and cursor/plugins#1606 (watch-pr in a fork checkout). #25 not cut down yet; #18 still a draft; other watched upstream PRs unchanged. (No checks 12-25 to 12-27.) |
 | 2026-12-24 | 0.15.51 @ `aa9d1df` | Check on request. Pulled first; no new README edits on origin. No upstream change. #35 (omp support) was opened here by mistake and closed by its author; nothing taken from it. cursor/plugins#1194 was synced with its main and awaits a maintainer; its watch-pr files still match our #24 copy exactly. #25 not cut down yet; #18 still a draft; other watched upstream PRs unchanged. |
 | 2026-12-23 | 0.15.51 @ `aa9d1df` | Check on request. Pulled first; no new README edits on origin. No upstream change, no new issues or PRs. #25 not cut down yet; #18 still a draft; watched upstream PRs unchanged. (No check on 12-22: paused for a restart.) |
 | 2026-12-21 | 0.15.51 @ `aa9d1df` | No upstream change since the 0.15.51 sync. No new issues or PRs. #25 not cut down yet; #18 still a draft; watched upstream PRs unchanged. |
