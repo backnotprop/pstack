@@ -87,11 +87,12 @@ Many skills were Cursor-specific. They've been rewritten to work in any harness.
 
 Codex ignores the `disable-model-invocation: true` mark that keeps most pstack skills from running unless you call them. So each marked skill also gets an `agents/openai.yaml` that tells Codex the same thing. The skill stays out of Codex's startup prompt, and `$skill` still runs it. ([#26](https://github.com/backnotprop/pstack/issues/26))
 
-The mirror also carries three community fixes that aren't upstream yet:
+The mirror also carries four community fixes that aren't upstream yet:
 
 - `no-comments` keeps a comment about an outside rule (a dependency, platform, or protocol) when it can't check the rule, and marks it for review instead of deleting it. A rejected review no longer stops the whole run. ([#14](https://github.com/backnotprop/pstack/issues/14))
 - `watch-pr` no longer adds a pull request from a fork to a watched stack, so a fork's review comments stay out of the agent's context, and it strips control characters from review paths, authors and comment text before printing them. Patch from [cursor/plugins#1194](https://github.com/cursor/plugins/pull/1194). ([cursor/plugins#1193](https://github.com/cursor/plugins/issues/1193))
 - Model names work in any harness. `setup-pstack` writes each model in the form your subagent tool takes, such as `opus high` in Claude Code, which rejects Cursor slugs like `claude-opus-5-5-high-fast`. `poteto-agent` no longer names a Cursor model, so a spawn without a model runs on the parent's model. ([#32](https://github.com/backnotprop/pstack/pull/32), [#33](https://github.com/backnotprop/pstack/pull/33))
+- The worktree cleanup audit no longer marks a worktree in use as `safe` when `rg` isn't installed or the path has characters like `+`. ([cursor/plugins#1581](https://github.com/cursor/plugins/issues/1581), [cursor/plugins#1605](https://github.com/cursor/plugins/issues/1605))
 <!-- mirror:end -->
 
 ---
